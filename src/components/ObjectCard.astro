@@ -1,0 +1,14 @@
+---
+import { objectPath, type ObjectType, type Project } from '../lib/content';
+import PhotoGallery from './PhotoGallery.astro';
+
+interface Props { project: Project; objectType: ObjectType }
+const { project, objectType } = Astro.props;
+---
+<article class="oitem" id={project.id} data-t={objectType.id}>
+  <div class="oitem__info">
+    <a class="oitem__tag" href={objectPath(objectType.id)}>{objectType.title}</a>
+    <h3>{project.title}</h3>
+  </div>
+  <PhotoGallery photos={project.photos} title={project.title} />
+</article>

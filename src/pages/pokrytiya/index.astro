@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import CoatingCatalog from '../../components/pages/CoatingCatalog.astro';
+import { getSiteContent } from '../../lib/content';
+const content = await getSiteContent();
+---
+<SiteLayout title="Покрытия АморВей® — Городские покрытия" description="Резиновые и водопроницаемые покрытия АморВей® Дуо, Дуо Плюс, Трио, EPDM и Terra. Конструкция, применение и монтаж." page="coats" content={content}>
+  <CoatingCatalog coatings={content.coatings} />
+</SiteLayout>

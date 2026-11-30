@@ -1,0 +1,2 @@
+* * * * * gp-site umask 077 && cd /srv/gorodskie-pokrytiya/current && /usr/local/bin/node --env-file=/etc/gorodskie-pokrytiya/env src/tasks/deliver.ts
+20 3 * * * gp-site umask 077 && cd /srv/gorodskie-pokrytiya/current && /usr/local/bin/node --env-file=/etc/gorodskie-pokrytiya/env src/tasks/backup.ts

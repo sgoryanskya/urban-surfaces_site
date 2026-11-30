@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Home from '../components/pages/Home.astro';
+import { getSiteContent } from '../lib/content';
+const content = await getSiteContent();
+---
+<SiteLayout title="Городские покрытия — устройство безопасных покрытий в Москве" description="Резиновые и водопроницаемые покрытия для игровых и спортивных площадок, парков, скверов и набережных в Москве и Московской области. Подбор, расчёт и монтаж." page="home" content={content}>
+  <Home />
+</SiteLayout>

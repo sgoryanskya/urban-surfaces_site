@@ -1,0 +1,76 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import { coatingTitle, formTitle } from '../../../lib/lead-labels';
+import { isUuid } from '../../../lib/server/lead-input';
+import { readLead, readLeadPage } from '../../../lib/server/leads-db';
+
+export const prerender = false;
+
+const { searchParams } = Astro.url;
+const requestedPage = Number(searchParams.get('page'));
+const { leads, total, page, pages } = readLeadPage(Number.isSafeInteger(requestedPage) ? requestedPage : 1);
+const id = searchParams.get('id');
+const selected = id && isUuid(id) ? readLead(id) : undefined;
+const demo = process.env.LEADS_DEMO === '1';
+const status = { pending: 'Ожидает отправки', sending: 'Отправляется', sent: 'Отправлена', failed: 'Ошибка доставки' };
+const formatDate = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Moscow' });
+const pagePath = (p: number) => p > 1 ? `/admin/leads/?page=${p}` : '/admin/leads/';
+const detailPath = (leadId: string) => pagePath(page) + (page > 1 ? '&' : '?') + 'id=' + leadId;
+---
+<AdminLayout title="Заявки" signedIn>
+    <main class="admin-width admin-main">
+      <div class="admin-heading">
+        <div><h1>Заявки с сайта</h1><p>{demo ? 'Демонстрационные данные' : process.env.LEADS_ENABLED === '1' ? 'Приём заявок включён' : 'Приём заявок приостановлен'}</p></div>
+        <div class="admin-total"><span>Всего заявок</span><b>{total}</b></div>
+      </div>
+
+      {selected && (
+        <section class="admin-detail" aria-labelledby="lead-title">
+          <header class="admin-detail__top">
+            <div><h2 id="lead-title">{selected.name}</h2><p>{formTitle(selected.form)} · {formatDate.format(new Date(selected.created_at))}</p></div>
+            <a class="admin-link" href={pagePath(page)}>Закрыть</a>
+          </header>
+          <dl class="admin-detail__fields">
+            <div><dt>Телефон</dt><dd><a href={'tel:' + selected.phone}>{selected.phone}</a></dd></div>
+            <div><dt>Страница</dt><dd><a href={selected.source}>{selected.source}</a></dd></div>
+            {selected.object_type && <div><dt>Объект</dt><dd>{selected.object_type}</dd></div>}
+            {selected.coating && <div><dt>Покрытие</dt><dd>{coatingTitle(selected.coating) ?? selected.coating}</dd></div>}
+            {selected.address && <div><dt>Адрес объекта</dt><dd>{selected.address}</dd></div>}
+            {selected.area !== null && <div><dt>Площадь</dt><dd>{selected.area} м²</dd></div>}
+            <div><dt>Отправка</dt><dd><span class={'admin-status admin-status--' + selected.delivery_status}>{status[selected.delivery_status]}</span></dd></div>
+            <div><dt>Последняя попытка</dt><dd>{selected.last_attempt_at ? formatDate.format(selected.last_attempt_at) : 'Ожидается'}</dd></div>
+            {selected.last_error && <div><dt>Результат попытки</dt><dd>{selected.last_error}</dd></div>}
+          </dl>
+        </section>
+      )}
+
+      <section class="admin-list" aria-label="Список заявок">
+        {leads.length === 0 ? (
+          <div class="admin-empty"><h2>Заявок пока нет</h2><p>Здесь появятся записи, отправленные с сайта.</p></div>
+        ) : (
+          <table class="admin-table">
+            <thead><tr><th scope="col">Дата, МСК</th><th scope="col">Тип заявки</th><th scope="col">Имя</th><th scope="col">Телефон</th><th scope="col">Доставка</th><th scope="col"><span class="admin-visually-hidden">Детали</span></th></tr></thead>
+            <tbody>
+              {leads.map((lead) => (
+                <tr class:list={[{ 'admin-row--active': lead.id === selected?.id }]}>
+                  <td><time datetime={lead.created_at}>{formatDate.format(new Date(lead.created_at))}</time></td>
+                  <td>{formTitle(lead.form)}</td>
+                  <td class="admin-name">{lead.name}</td>
+                  <td><a href={'tel:' + lead.phone}>{lead.phone}</a></td>
+                  <td><span class={'admin-status admin-status--' + lead.delivery_status}>{status[lead.delivery_status]}</span></td>
+                  <td><a class="admin-open" href={detailPath(lead.id)} aria-current={lead.id === selected?.id ? 'true' : undefined} aria-label={'Открыть заявку. ' + lead.name}>Открыть <span aria-hidden="true">↗</span></a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        {pages > 1 && (
+          <nav class="admin-pagination" aria-label="Страницы заявок">
+            {page > 1 && <a class="admin-link" href={pagePath(page - 1)}>Назад</a>}
+            <span>{page} из {pages}</span>
+            {page < pages && <a class="admin-link" href={pagePath(page + 1)}>Далее</a>}
+          </nav>
+        )}
+      </section>
+    </main>
+</AdminLayout>

@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import About from '../../components/pages/About.astro';
+import { getSiteContent } from '../../lib/content';
+const content = await getSiteContent();
+---
+<SiteLayout title="О компании — Городские покрытия" description="ООО «Городские покрытия» подбирает и устраивает резиновые и водопроницаемые покрытия для городской среды в Москве и Московской области." page="about" content={content}>
+  <About />
+</SiteLayout>

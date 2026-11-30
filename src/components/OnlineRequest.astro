@@ -1,0 +1,4 @@
+---
+const enabled = process.env.LEADS_ENABLED === '1';
+---
+{enabled && <slot />}

@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getSiteContent } from '../lib/content';
+const content = await getSiteContent();
+---
+<SiteLayout title="Страница не найдена — Городские покрытия" description="Эта страница сайта «Городские покрытия» недоступна." page="not-found" content={content} noindex>
+  <main id="content" class="page" tabindex="-1">
+    <section class="section">
+      <div class="container phead">
+        <h1>Страница не найдена</h1>
+        <p class="phead__lead">Вернитесь на главную или посмотрите доступные покрытия.</p>
+        <div class="cpage__act"><a class="btn btn--primary" href="/">На главную</a><a class="btn btn--ghost" href="/pokrytiya/">Покрытия</a></div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

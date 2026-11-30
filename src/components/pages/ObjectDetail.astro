@@ -1,0 +1,70 @@
+---
+import CoatingCard from '../CoatingCard.astro';
+import ObjectCard from '../ObjectCard.astro';
+import ObjectTypeTile from '../ObjectTypeTile.astro';
+import { nonBreaking, type ObjectType, type SiteContent } from '../../lib/content';
+import { getSeoPage } from '../../seo/pages';
+interface Props { objectType: ObjectType; content: SiteContent }
+const { objectType, content } = Astro.props;
+const heading = getSeoPage(Astro.url.pathname)?.heading ?? objectType.title;
+const coverPhoto = content.projects.flatMap(({ photos }) => photos).find(({ file }) => file === objectType.photo);
+const relevantCoatings = objectType.coatings.map((id) => {
+  const coating = content.coatings.find((item) => item.id === id);
+  if (!coating) throw new Error('Не найдено покрытие ' + id);
+  return coating;
+});
+import OnlineRequest from '../OnlineRequest.astro';
+---
+<main id="content" tabindex="-1" class="page" data-page="otype">
+  <div class="container phead">
+    <nav class="crumbs" aria-label="Навигация по разделам"><a href="/">Главная</a><i aria-hidden="true">/</i><a href="/obekty/">Объекты</a><i aria-hidden="true">/</i><span aria-current="page" data-crumb><span>{objectType.title}</span></span></nav>
+    <div class="phead__grid">
+      <h1>{heading}</h1>
+      <p class="phead__lead">{nonBreaking(objectType.lead)}</p>
+    </div>
+  </div>
+  <section class="section section--flush">
+    <div class="container">
+      <div class="tcover"><img src={"/img/" + objectType.photo} fetchpriority="high" decoding="async" alt={coverPhoto?.alt ?? objectType.title} width={coverPhoto?.width ?? 950} height={coverPhoto?.height ?? 736}></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Что учитываем при&nbsp;подборе</h2>
+        <p class="sec-head__lead">{nonBreaking(objectType.details)}</p>
+      </div>
+      <ul class="factors">{objectType.factors.map(({ name, detail }) => <li><h3>{name}</h3><span>{nonBreaking(detail)}</span></li>)}</ul>
+    </div>
+  </section>
+  <section class="section section--tint">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Подходящие покрытия</h2>
+        <p class="sec-head__lead">Окончательную конструкцию подбираем под&nbsp;конкретный объект.</p>
+      </div>
+      <div class="cgrid cgrid--sm">{relevantCoatings.map((coating) => <CoatingCard coating={coating} compact />)}</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><h2>Объекты</h2></div>
+      <div class="olist">{content.projects.filter((project) => project.type === objectType.id).map((project) => <ObjectCard project={project} objectType={objectType} />)}</div>
+      <h3 class="tlinks__t">Другие типы объектов</h3>
+      <div class="tlinks tlinks--other">{content.objectTypes.filter((item) => item.id !== objectType.id).map((item) => <ObjectTypeTile objectType={item} projects={content.projects} />)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <img class="cta-band__bg" src="/img/cta-1.webp" loading="lazy" decoding="async" alt="" width="2000" height="857">
+        <div class="cta-band__text"><h2>Рассчитаем покрытие для&nbsp;вашего объекта</h2></div>
+        <div class="cta-band__act">
+          <a class="phone" href="tel:+79680969191">+7 968 096-91-91</a><a class="mail" href="mailto:office@gorodskie-pokrytiya.ru">office@gorodskie-pokrytiya.ru</a>
+          <OnlineRequest><a class="btn btn--white" href="/#zayavka" data-modal="calc">Рассчитать объект</a></OnlineRequest>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

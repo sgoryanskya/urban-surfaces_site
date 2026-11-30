@@ -1,0 +1,16 @@
+---
+import { objectPath, projectCount, type ObjectType, type Project } from '../lib/content';
+import PhotoGallery from './PhotoGallery.astro';
+
+interface Props { objectType: ObjectType; projects: Project[] }
+const { objectType, projects } = Astro.props;
+const matching = projects.filter((project) => project.type === objectType.id);
+---
+<div class="ttile">
+  <PhotoGallery photos={matching.flatMap((project) => project.photos)} title={objectType.title} overview />
+  <div class="ttile__body">
+    <b>{objectType.title}</b>
+    <small>{projectCount(matching.length)}</small>
+    <a class="aud__link" href={objectPath(objectType.id)}>Смотреть объекты <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+  </div>
+</div>

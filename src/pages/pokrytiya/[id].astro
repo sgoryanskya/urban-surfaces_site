@@ -1,0 +1,14 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import CoatingDetail from '../../components/pages/CoatingDetail.astro';
+import { getSiteContent } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const content = await getSiteContent();
+  return content.coatings.map((coating) => ({ params: { id: coating.id }, props: { coating, content } }));
+}
+const { coating, content } = Astro.props;
+---
+<SiteLayout title={coating.title + ' — Городские покрытия'} description={coating.desc + ' ' + coating.purpose} page="coat" content={content}>
+  <CoatingDetail coating={coating} content={content} />
+</SiteLayout>

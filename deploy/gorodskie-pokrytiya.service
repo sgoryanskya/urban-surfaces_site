@@ -1,0 +1,20 @@
+[Unit]
+Description=Gorodskie Pokrytiya Astro application
+After=network.target
+
+[Service]
+Type=simple
+User=gp-site
+Group=gp-site
+WorkingDirectory=/srv/gorodskie-pokrytiya/current
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=4321
+ExecStart=/usr/local/bin/node --env-file=/etc/gorodskie-pokrytiya/env dist/server/entry.mjs
+StateDirectory=gorodskie-pokrytiya
+StateDirectoryMode=0750
+UMask=0077
+NoNewPrivileges=true
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=multi-user.target

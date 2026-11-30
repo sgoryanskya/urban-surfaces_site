@@ -1,0 +1,13 @@
+#content { outline: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+.slab__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage__art.slab { background-repeat: no-repeat; background-position: center; }
+.form-alert { margin: 0; }
+.form [aria-invalid="true"] { outline-offset: 2px; }
+.step__art[data-art="plot"] { background-image: url('/img/nojs-1.webp'); }
+.step__art[data-art="calc"] { background-image: url('/img/nojs-2.webp'); }
+.step__art[data-art="mount"] { background-image: url('/img/nojs-3.webp'); }
+.step__art[data-art="done"] { background-image: url('/img/nojs-4.webp'); }
+.step__art[data-art] { background-position: center; background-size: cover; }
+.render3d .step__art[data-art] { background-image: none; }
+.bento__tex { background-image: url('/img/textures/epdmBlue.webp'); }

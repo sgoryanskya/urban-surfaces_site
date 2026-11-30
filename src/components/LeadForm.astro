@@ -1,0 +1,35 @@
+---
+import { objectOptions } from '../lib/lead-options';
+
+interface Props { kind: 'calc' | 'call'; prefix: string; inDialog?: boolean }
+const { kind, prefix, inDialog = false } = Astro.props;
+const calculation = kind === 'calc';
+---
+<form class="form" data-form={kind} action="/api/leads/" method="post">
+  <input type="hidden" name="form" value={kind} />
+  <input type="hidden" name="source" value={Astro.url.pathname} />
+  {calculation && <input type="hidden" name="coat" value="" />}
+  {calculation && inDialog && (
+    <div class="coat-chip f-full" data-coat-chip hidden><i></i><span></span><button type="button" aria-label="Убрать покрытие"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+  )}
+  {calculation && (
+    <>
+      <fieldset class="chips f-full">
+        <legend>Объект</legend>
+        <div class="chips__row">
+          {objectOptions.map((option, index) => (
+            <label><input type="radio" name="type" value={option} checked={index === 0} /><span>{option}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="field f-full"><label for={`${prefix}-addr`}>Адрес объекта</label><input id={`${prefix}-addr`} name="address" type="text" maxlength="160" placeholder="Москва, ул. Левобережная" autocomplete="street-address" /></div>
+      <div class="field"><label for={`${prefix}-area`}>Площадь, м²</label><input id={`${prefix}-area`} name="area" type="number" inputmode="numeric" min="1" placeholder="350" aria-describedby={`${prefix}-area-error`} /><div class="field__err" id={`${prefix}-area-error`}>Укажите площадь числом, например 350</div></div>
+    </>
+  )}
+  <div class="field"><label for={`${prefix}-name`}>Имя <span class="req-mark">*</span></label><input id={`${prefix}-name`} name="name" type="text" maxlength="80" placeholder="Иван" autocomplete="name" data-req="name" aria-describedby={`${prefix}-name-error`} required /><div class="field__err" id={`${prefix}-name-error`}>Укажите, как&nbsp;к&nbsp;вам обращаться</div></div>
+  <div class:list={['field', { 'f-full': calculation }]}><label for={`${prefix}-phone`}>Номер телефона <span class="req-mark">*</span></label><input id={`${prefix}-phone`} name="phone" type="tel" maxlength="22" placeholder="+7 900 000-00-00" autocomplete="tel" data-req="phone" aria-describedby={`${prefix}-phone-error`} required /><div class="field__err" id={`${prefix}-phone-error`}>Проверьте номер. Нужно 10 цифр после +7.</div></div>
+  <label class="check f-full"><input type="checkbox" name="consent" value="yes" data-req="consent" aria-describedby={`${prefix}-consent-error`} required /><span>Я соглашаюсь с&nbsp;условиями обработки данных в&nbsp;соответствии с <a href="/privacy/" target="_blank" rel="noopener">политикой конфиденциальности</a></span></label>
+  <div class="field__err check__err" id={`${prefix}-consent-error`}>Отметьте согласие, чтобы отправить заявку</div>
+  <p class="form-alert f-full" role="alert" hidden></p>
+  <button class="btn btn--primary btn--block f-full" type="submit">{calculation ? <>Получить расчёт <i class="ti ti-arrow-right" aria-hidden="true"></i></> : 'Заказать звонок'}</button>
+</form>

@@ -1,0 +1,37 @@
+---
+const current = Astro.url.pathname.replace(/\/$/, '');
+const isCurrent = (target: string) => current === target || (target === '/obekty' && current.startsWith('/obekty/')) ? 'page' : undefined;
+import OnlineRequest from './OnlineRequest.astro';
+---
+<div class="mnav" id="mnav" aria-hidden="true" inert>
+  <div class="mnav__head">
+    <span class="mnav__logo" role="img" aria-label="Городские покрытия"><svg viewBox="0 -0.6 181 39.8" aria-hidden="true"><use href="#logo"/></svg></span>
+    <button class="burger" type="button" aria-label="Закрыть меню" id="mnavClose" style="display:grid"><i class="ti ti-x" aria-hidden="true"></i></button>
+  </div>
+  <div class="mnav__body">
+    <div class="mnav__group">
+      <a href="/pokrytiya/" aria-current={isCurrent("/pokrytiya")} data-close>Покрытия</a>
+      <div class="mnav__sub">
+        <a href="/pokrytiya/duo/" aria-current={isCurrent("/pokrytiya/duo")} data-close>АморВей® Дуо</a>
+        <a href="/pokrytiya/duoplus/" aria-current={isCurrent("/pokrytiya/duoplus")} data-close>АморВей® Дуо Плюс</a>
+        <a href="/pokrytiya/trio/" aria-current={isCurrent("/pokrytiya/trio")} data-close>АморВей® Трио</a>
+        <a href="/pokrytiya/epdm/" aria-current={isCurrent("/pokrytiya/epdm")} data-close>АморВей® EPDM</a>
+        <a href="/pokrytiya/terra/" aria-current={isCurrent("/pokrytiya/terra")} data-close>АморВей® Terra</a>
+        <a href="/pokrytiya/#montazh" data-close>Монтаж</a>
+      </div>
+    </div>
+    <div class="mnav__group"><a href="/obekty/" aria-current={isCurrent("/obekty")} data-close>Объекты</a></div>
+    <div class="mnav__group"><a href="/o-kompanii/" aria-current={isCurrent("/o-kompanii")} data-close>О&nbsp;компании</a></div>
+    <div class="mnav__group"><a href="/kontakty/" aria-current={isCurrent("/kontakty")} data-close>Контакты</a></div>
+  </div>
+  <div class="mnav__foot">
+    <a class="phone" href="tel:+79680969191">+7 968 096-91-91</a>
+    <small>office@gorodskie-pokrytiya.ru</small>
+    <OnlineRequest><a class="btn btn--primary" href="/#zayavka" data-close data-modal="calc">Рассчитать объект</a></OnlineRequest>
+  </div>
+</div>
+
+<div class="mbar" id="mbar">
+  <a class="btn btn--ghost" href="tel:+79680969191">Позвонить</a>
+  <OnlineRequest><a class="btn btn--primary" href="/#zayavka" data-modal="calc">Рассчитать объект</a></OnlineRequest>
+</div>

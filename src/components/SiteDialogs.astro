@@ -1,0 +1,86 @@
+---
+import LeadForm from './LeadForm.astro';
+import OnlineRequest from './OnlineRequest.astro';
+---
+<dialog class="lb" id="lb" aria-label="Фото объекта">
+  <figure class="lb__fig"><img alt=""><figcaption></figcaption></figure>
+  <button class="lb__b lb__b--prev" type="button" data-lb-step="-1" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+  <button class="lb__b lb__b--next" type="button" data-lb-step="1" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+  <button class="lb__x" type="button" data-lb-close aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</dialog>
+
+
+<OnlineRequest>
+<dialog class="modal" id="m-calc" aria-labelledby="m-calc-t">
+  <div class="modal__box" data-form-wrap>
+    <button class="modal__x" type="button" data-close-modal aria-label="Закрыть"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <div class="form-intro">
+      <h2 class="modal__t" id="m-calc-t">Заявка на&nbsp;расчёт</h2>
+    </div>
+    <LeadForm kind="calc" prefix="m" inDialog />
+    <div class="form-ok" role="status" aria-live="polite"><i class="ti ti-check" aria-hidden="true"></i><h3>Заявка отправлена</h3><p>Спасибо! Мы перезвоним, уточним детали и&nbsp;подготовим расчёт.</p><button class="btn btn--ghost" type="button" data-close-modal>Закрыть</button></div>
+  </div>
+</dialog>
+</OnlineRequest>
+
+<dialog class="modal" id="m-pick" aria-labelledby="m-pick-t">
+  <div class="modal__box">
+    <button class="modal__x" type="button" data-close-modal aria-label="Закрыть"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <h2 class="modal__t" id="m-pick-t">Подбор покрытия</h2>
+    <p class="modal__p" id="m-pick-p">Выберите тип объекта.</p>
+    <div class="pick__list" id="pickList"></div>
+    <div class="pick__res" id="pickRes" hidden></div>
+    <button class="btn btn--ghost btn--sm pick__back" type="button" id="pickBack" hidden>Выбрать другой объект</button>
+  </div>
+</dialog>
+
+<dialog class="modal" id="m-coat" aria-labelledby="m-coat-t">
+  <div class="modal__box">
+    <div class="mcoat__hero" id="mcoatHero"></div>
+    <button class="modal__x" type="button" data-close-modal aria-label="Закрыть"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <div class="mcoat__body"><h2 class="modal__t" id="m-coat-t"></h2>
+    <p class="modal__p" id="mcoatDesc"></p>
+    <ul class="mcoat__layers" id="mcoatLayers"></ul>
+    <div class="mcoat__grid">
+      <div><h3 class="mcoat__k">Где применяется</h3><p id="mcoatPurpose"></p><div id="mcoatTbc"></div></div>
+    </div>
+    <div class="modal__actions">
+      <OnlineRequest><button class="btn btn--primary" type="button" id="mcoatCalc">Рассчитать с&nbsp;этим покрытием</button></OnlineRequest>
+      <button class="btn btn--ghost" type="button" id="mcoatShow">Подробнее о&nbsp;покрытии</button>
+    </div></div>
+  </div>
+</dialog>
+
+<OnlineRequest>
+<dialog class="modal" id="m-contacts" aria-labelledby="m-contacts-t">
+  <div class="modal__box" data-form-wrap>
+    <button class="modal__x" type="button" data-close-modal aria-label="Закрыть"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <div class="form-intro">
+      <h2 class="modal__t" id="m-contacts-t">Контакты</h2>
+      <div class="m-contacts">
+        <a href="tel:+79680969191"><span>Телефон</span><b>+7 968 096-91-91</b></a>
+        <a href="mailto:office@gorodskie-pokrytiya.ru"><span>Почта</span><b>office@gorodskie-pokrytiya.ru</b></a>
+        <div><span>Адрес</span><b>123112 г. Москва, Пресненская наб., д.&nbsp;12, помещ.&nbsp;3/44</b></div>
+      </div>
+      <div class="m-sep"><h3>Получить консультацию</h3></div>
+    </div>
+    <LeadForm kind="call" prefix="c" inDialog />
+    <div class="form-ok" role="status" aria-live="polite"><i class="ti ti-check" aria-hidden="true"></i><h3>Заявка отправлена</h3><p>Спасибо! Мы перезвоним и&nbsp;ответим на&nbsp;ваши вопросы.</p><button class="btn btn--ghost" type="button" data-close-modal>Закрыть</button></div>
+  </div>
+</dialog>
+</OnlineRequest>
+
+<dialog class="modal" id="m-req" aria-labelledby="m-req-t">
+  <div class="modal__box m-req">
+    <button class="modal__x" type="button" data-close-modal aria-label="Закрыть"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <h2 class="modal__t" id="m-req-t">Реквизиты</h2>
+    <p class="modal__p">Общество с&nbsp;ограниченной ответственностью «Городские покрытия»</p>
+    <dl>
+      <dt>ИНН</dt><dd>9703244825</dd>
+      <dt>КПП</dt><dd>770301001</dd>
+      <dt>ОГРН</dt><dd>1267700127750</dd>
+      <dt>Адрес</dt><dd>123112, г. Москва, вн.тер.г. муниципальный округ Пресненский, наб. Пресненская, д.&nbsp;12, помещ.&nbsp;3/44</dd>
+    </dl>
+    <div class="modal__actions"><OnlineRequest><button class="btn btn--primary" type="button" data-modal="calc">Рассчитать объект</button></OnlineRequest><button class="btn btn--ghost" type="button" data-copy-req><span aria-live="polite">Скопировать реквизиты</span></button></div>
+  </div>
+</dialog>

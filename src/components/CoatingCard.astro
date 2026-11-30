@@ -1,0 +1,15 @@
+---
+import { coatingPath, texture, type Coating } from '../lib/content';
+
+interface Props { coating: Coating; compact?: boolean }
+const { coating, compact = false } = Astro.props;
+---
+<a class:list={['ccard', { 'ccard--sm': compact }]} href={coatingPath(coating.id)}>
+  <span class="ccard__sw" style={{ backgroundImage: texture(coating.layers[0].mat) }}></span>
+  <div class="ccard__body">
+    <small>{coating.kind}</small>
+    <h3>{coating.title}</h3>
+    {!compact && <span class="ccard__p">{coating.purpose}</span>}
+    <span class="ccard__more">Подробнее о&nbsp;покрытии</span>
+  </div>
+</a>

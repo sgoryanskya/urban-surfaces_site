@@ -1,0 +1,287 @@
+---
+import LeadForm from '../LeadForm.astro';
+import OnlineRequest from '../OnlineRequest.astro';
+import Principles from '../Principles.astro';
+import { heroImage } from '../../lib/hero-image';
+---
+<main id="content" tabindex="-1" class="page" data-page="home">
+
+  <section class="hero is-img" id="hero">
+    <div class="hero__stage">
+    <img class="hero__img" {...heroImage} fetchpriority="high" decoding="async" alt="Макет парка с беговой дорожкой, спортивной и игровой площадками" width="2400" height="1357">
+    <div class="container hero__inner">
+      <h1>Устройство резиновых покрытий <span class="mute">для&nbsp;городской среды</span></h1>
+      <p class="hero__lead">Игровые и&nbsp;спортивные площадки, парки, скверы и&nbsp;набережные в&nbsp;Москве и&nbsp;Московской области. Подбираем конструкцию покрытия под&nbsp;задачу объекта, делаем расчёт и&nbsp;монтаж.</p>
+      <div class="hero__actions">
+        <OnlineRequest><a class="btn btn--primary" href="/#zayavka" data-modal="calc">Рассчитать объект</a></OnlineRequest>
+        <a class="btn btn--ghost" href="#pokrytiya" data-modal="pick">Подобрать покрытие</a>
+      </div>
+    </div>
+    <div class="hero__spots" hidden>
+      <button class="spot" type="button" data-coat-modal="trio" data-at="-1.2,0.27,4.6" data-px="1220,940" data-dir="1,-1" style="--i:0">
+        <i class="spot__dot" aria-hidden="true"></i>
+        <span class="spot__card"><small>Игровая площадка</small><b>АморВей® Трио</b><span>Трёхслойное, для&nbsp;зон с&nbsp;повышенными требованиями к&nbsp;безопасности</span></span>
+      </button>
+      <button class="spot" type="button" data-coat-modal="duo" data-at="18.6,0.27,-6.6" data-px="2080,650" data-dir="-1,-1" style="--i:1">
+        <i class="spot__dot" aria-hidden="true"></i>
+        <span class="spot__card"><small>Воркаут-зона</small><b>АморВей® Дуо</b><span>Двухслойное, базовое проверенное решение</span></span>
+      </button>
+      <button class="spot" type="button" data-coat-modal="duoplus" data-at="-6,0.23,-11.6" data-px="1400,575" data-dir="1,-1" style="--i:2">
+        <i class="spot__dot" aria-hidden="true"></i>
+        <span class="spot__card"><small>Беговая дорожка</small><b>АморВей® Дуо Плюс</b><span>Улучшенное стандартное покрытие с&nbsp;применением полимера</span></span>
+      </button>
+      <button class="spot" type="button" data-coat-modal="terra" data-at="12.6,0.1,9.7" data-px="1642,685" data-dir="1,1" style="--i:3">
+        <i class="spot__dot" aria-hidden="true"></i>
+        <span class="spot__card"><small>Дорожки</small><b>АморВей® Terra</b><span>Водопроницаемое, с&nbsp;акцентом на&nbsp;эстетику</span></span>
+      </button>
+    </div>
+    </div>
+  </section>
+
+  <section class="proof-sec" aria-label="Компания в цифрах">
+    <div class="container">
+      <div class="proof">
+        <div class="fact">
+          <div class="fact__top"><b class="fact__num">500<sup>+</sup></b></div>
+          <p><b>объектов</b> в&nbsp;Москве и&nbsp;Московской области реализовала команда</p>
+        </div>
+        <div class="fact">
+          <div class="fact__top"><b class="fact__num">10</b></div>
+          <p><b>лет опыта</b> команды в&nbsp;устройстве резиновых покрытий</p>
+        </div>
+        <div class="fact">
+          <div class="fact__top"><b class="fact__num">5</b></div>
+          <p><b>покрытий АморВей®</b> от&nbsp;однослойного EPDM до&nbsp;трёхслойного Трио</p>
+        </div>
+        <div class="fact">
+          <div class="fact__top"><b class="fact__num">4</b></div>
+          <p><b>этапа работ</b> от&nbsp;изучения объекта до&nbsp;сдачи&nbsp;— одной командой</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="obekty">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Объекты в&nbsp;Москве</h2>
+        <div class="sec-head__side">
+          <p class="sec-head__lead">Покрытие подбираем под&nbsp;тип объекта: у&nbsp;игровой площадки, беговой дорожки и&nbsp;аллеи разные требования.</p>
+        </div>
+      </div>
+
+      <div class="ofilter" role="tablist" aria-label="Тип объекта" id="ofilter">
+        <button class="ofilter__b" role="tab" aria-selected="true" data-f="all">Все объекты</button>
+        <button class="ofilter__b" role="tab" aria-selected="false" data-f="kids">Игровые площадки</button>
+        <button class="ofilter__b" role="tab" aria-selected="false" data-f="sport">Спортивные площадки</button>
+        <button class="ofilter__b" role="tab" aria-selected="false" data-f="parks">Парки</button>
+        <button class="ofilter__b" role="tab" aria-selected="false" data-f="public">Общественные пространства</button>
+      </div>
+      <div class="otype" id="otype" aria-live="polite"></div>
+
+      <div class="ogrid is-all" id="ogrid">
+        <a class="obj obj--xl" href="/obekty/parks/" data-t="parks">
+          <img src="/img/obj-1.webp" loading="lazy" decoding="async" alt="Парк «Яуза» сверху: цветные покрытия игровой площадки" width="949" height="736">
+          <div class="obj__body"><span class="obj__tag">Парк</span><h3>Парк «Яуза»</h3></div>
+        </a>
+        <a class="obj" href="/obekty/kids/" data-t="kids">
+          <img src="/img/obj-11.webp" loading="lazy" decoding="async" alt="Игровая площадка «Салют» в ЦПКиО им. Горького" width="950" height="736" data-thumb="kids">
+          <div class="obj__body"><span class="obj__tag">Игровая площадка</span><h3>«Салют», ЦПКиО им.&nbsp;Горького</h3></div>
+        </a>
+        <a class="obj" href="/obekty/parks/" data-t="parks">
+          <img src="/img/obj-4.webp" loading="lazy" decoding="async" alt="Парк «Покровское-Стрешнево»: игровая площадка с цветным покрытием" width="950" height="736" data-thumb="parks">
+          <div class="obj__body"><span class="obj__tag">Парк</span><h3>Парк «Покровское-Стрешнево»</h3></div>
+        </a>
+        <a class="obj" href="/obekty/public/" data-t="public">
+          <img src="/img/obj-5.webp" loading="lazy" decoding="async" alt="Беговая дорожка на Воробьёвской набережной" width="950" height="736">
+          <div class="obj__body"><span class="obj__tag">Общественное пространство</span><h3>Беговая дорожка, Воробьёвская набережная</h3></div>
+        </a>
+        <a class="obj" href="/obekty/public/" data-t="public">
+          <img src="/img/obj-7.webp" loading="lazy" decoding="async" alt="«Аллея славы»: водопроницаемое покрытие дорожек" width="950" height="736" data-thumb="public">
+          <div class="obj__body"><span class="obj__tag">Общественное пространство</span><h3>«Аллея славы»</h3></div>
+        </a>
+        <a class="obj" href="/obekty/kids/" data-t="kids">
+          <img src="/img/obj-13.webp" loading="lazy" decoding="async" alt="Игровая площадка в «Лужниках»" width="953" height="737">
+          <div class="obj__body"><span class="obj__tag">Игровая площадка</span><h3>Игровая площадка, «Лужники»</h3></div>
+        </a>
+        <a class="obj" href="/obekty/sport/" data-t="sport">
+          <img src="/img/obj-9.webp" loading="lazy" decoding="async" alt="Воркаут-зона в «Лужниках»" width="953" height="737" data-thumb="sport">
+          <div class="obj__body"><span class="obj__tag">Спортивная площадка</span><h3>Зоны воркаут, «Лужники»</h3></div>
+        </a>
+        <div class="obj obj--cta">
+          <h3>Рассчитаем покрытие для&nbsp;вашего объекта</h3>
+          <p>Тип, адрес и&nbsp;площадь&nbsp;— этого достаточно, чтобы начать.</p>
+          <OnlineRequest><button class="btn btn--white btn--sm" type="button" data-modal="calc">Рассчитать объект</button></OnlineRequest>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="section section--tint section--clients" id="klienty">
+    <div class="container">
+      <div class="sec-head"><h2>Работали на&nbsp;крупных объектах Москвы</h2></div>
+        <ul class="clients__grid">
+          <li class="client"><img src="/img/logo-gorky.png" loading="lazy" decoding="async" alt="Парк Горького" width="704" height="96"><span>Парк</span></li>
+          <li class="client"><img src="/img/logo-luzhniki.png" loading="lazy" decoding="async" alt="Лужники" width="734" height="91"><span>Спорткомплекс</span></li>
+          <li class="client client--txt"><b>Парк «Яуза»</b><span>Парк</span></li>
+          <li class="client client--txt"><b>Покровское-<wbr>Стрешнево</b><span>Парк</span></li>
+          <li class="client client--txt"><b>Воробьёвская набережная</b><span>Набережная</span></li>
+          <li class="client client--txt"><b>Аллея славы</b><span>Общественное пространство</span></li>
+        </ul>
+    </div>
+  </section>
+  <section class="section" id="komu">
+    <div class="container">
+      <div class="sec-head">
+        <h2>С&nbsp;кем работаем</h2>
+        <p class="sec-head__lead">Государственные заказчики, подрядчики и&nbsp;частные клиенты в&nbsp;Москве и&nbsp;Московской области.</p>
+      </div>
+      <div class="aud-grid">
+        <article class="aud">
+          <div class="aud__media"><img src="/img/obj-6.webp" loading="lazy" decoding="async" alt="Воробьёвская набережная: беговая дорожка с красным покрытием" width="950" height="736"></div>
+          <div class="aud__body">
+            <h3>Государственным заказчикам</h3>
+            <p>Сделаем расчёт под&nbsp;требования вашего объекта и&nbsp;предоставим реквизиты для&nbsp;проверки подрядчика.</p>
+            <button class="aud__link" type="button" data-modal="req">Реквизиты компании <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </article>
+        <article class="aud">
+          <div class="aud__media"><img src="/img/obj-8.webp" loading="lazy" decoding="async" alt="«Аллея славы»: водопроницаемое покрытие у павильона" width="950" height="736"></div>
+          <div class="aud__body">
+            <h3>Подрядчикам</h3>
+            <p>Уложим покрытие на&nbsp;вашем объекте: подберём конструкцию под&nbsp;основание и&nbsp;нагрузки, проконтролируем каждый этап работ.</p>
+            <OnlineRequest><button class="aud__link" type="button" data-modal="calc">Рассчитать объект <i class="ti ti-arrow-right" aria-hidden="true"></i></button></OnlineRequest>
+          </div>
+        </article>
+        <article class="aud">
+          <div class="aud__media"><img src="/img/obj-3.webp" loading="lazy" decoding="async" alt="Игровая площадка с цветным резиновым покрытием" width="950" height="736"></div>
+          <div class="aud__body">
+            <h3>Частным клиентам</h3>
+            <p>Игровые и&nbsp;спортивные площадки, дворовые территории. Поможем выбрать покрытие и&nbsp;сделаем расчёт по&nbsp;адресу и&nbsp;площади.</p>
+            <button class="aud__link" type="button" data-modal="pick">Подобрать покрытие <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="pokrytiya">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Пять покрытий АморВей® под&nbsp;разные задачи</h2>
+        <p class="sec-head__lead">Выберите покрытие&nbsp;— покажем его разрез по&nbsp;слоям, где оно применяется и&nbsp;чем отличается.</p>
+      </div>
+
+      <div class="coat-ui">
+        <div class="cbar">
+          <div class="ctabs" role="tablist" aria-label="Покрытия АморВей®" id="ctabs">
+          <button class="ctab" role="tab" aria-selected="true" data-coat="duo" style="--c:#2D5BE3"><span class="ctab__sw" data-sw="epdmBlue"></span><span><b>Дуо</b><small>Стандартное, два слоя</small></span></button>
+          <button class="ctab" role="tab" aria-selected="false" data-coat="duoplus" style="--c:#C7CBD3"><span class="ctab__sw" data-sw="epdmGrey"></span><span><b>Дуо Плюс</b><small>Улучшенное стандартное</small></span></button>
+          <button class="ctab" role="tab" aria-selected="false" data-coat="trio" style="--c:#D2452C"><span class="ctab__sw" data-sw="epdmRed"></span><span><b>Трио</b><small>Усиленное, три слоя</small></span></button>
+          <button class="ctab" role="tab" aria-selected="false" data-coat="epdm" style="--c:#3A9960"><span class="ctab__sw" data-sw="epdmGreen"></span><span><b>EPDM</b><small>Однослойное</small></span></button>
+          <button class="ctab" role="tab" aria-selected="false" data-coat="terra" style="--c:#C8B68E"><span class="ctab__sw" data-sw="terra"></span><span><b>Terra</b><small>Водопроницаемое</small></span></button>
+          </div>
+        </div>
+
+        <div class="stage" role="tabpanel" id="stage">
+          <div class="stage__art slab" id="coatArt" role="img" aria-label="Разрез покрытия"></div>
+          <div class="cnav">
+            <button class="cnav__b" type="button" data-cstep="-1" aria-label="Предыдущее покрытие"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg><span class="cstep__name" hidden></span></button>
+            <span class="cnav__n" id="cCount" aria-live="polite">1 из 5</span>
+            <button class="cnav__b" type="button" data-cstep="1" aria-label="Следующее покрытие"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg><span class="cstep__name" hidden></span></button>
+          </div>
+          <div class="stage__info">
+            <div class="stage__head">
+              <h3 id="cTitle">АморВей® Дуо</h3>
+            </div>
+            <div class="stage__foot">
+              <div><h4>Где применяется</h4><p id="cPurpose">Спортивные и&nbsp;универсальные площадки, беговые дорожки, тренажёрные и&nbsp;воркаут-зоны.</p></div>
+              <div><h4>Описание</h4><p id="cDesc">Двухслойное покрытие, базовое проверенное решение для&nbsp;игровых и&nbsp;спортивных зон.</p><div id="cTbc"></div></div>
+              <ol class="stage__legend" id="cLegend"></ol>
+            </div>
+            <div class="stage__cta">
+              <OnlineRequest><a class="btn btn--primary" href="/#zayavka" id="cCalc">Рассчитать с&nbsp;этим покрытием</a></OnlineRequest>
+              <a class="btn btn--ghost" href="/pokrytiya/">Все покрытия</a>
+            </div>
+            <div class="cstep">
+              <button class="cstep__b" type="button" data-cstep="-1"><small>Предыдущее</small><b class="cstep__name">Terra</b></button>
+              <button class="cstep__b cstep__b--next" type="button" data-cstep="1"><small>Следующее</small><b class="cstep__name">Дуо Плюс</b></button>
+            </div>
+            <p class="stage__note"><b>Монтаж</b> Укладываем резиновые покрытия и&nbsp;покрытия Терравей на&nbsp;объекте заказчика. Схема условная: конструкцию, толщину и&nbsp;материалы подбираем под&nbsp;проект.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark section--safe" id="kachestvo">
+    <div class="container">
+      <div class="safe">
+        <div class="safe__head">
+          <h2>Безопасность закладываем в&nbsp;конструкцию покрытия</h2>
+          <p class="sec-head__lead">Толщину и&nbsp;состав слоёв подбираем под&nbsp;высоту игрового оборудования, нагрузки и&nbsp;основание, а&nbsp;параметры контролируем на&nbsp;каждом этапе.</p>
+        </div>
+        <Principles />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="etapy">
+    <div class="container">
+      <div class="sec-head">
+        <h2>От&nbsp;требований объекта до&nbsp;сдачи&nbsp;— четыре этапа</h2>
+        <p class="sec-head__lead">Ведём объект одной командой: от&nbsp;выезда на&nbsp;площадку до&nbsp;передачи готового покрытия.</p>
+      </div>
+      <ol class="steps" id="steps">
+        <li class="step" style="--i:0"><div class="step__card">
+          <div class="step__art" data-art="plot" role="img" aria-label="Площадка с разметкой границ и меткой объекта"><canvas class="step__cv"></canvas><svg data-art="plot" viewBox="0 0 360 250" aria-hidden="true"></svg></div>
+          <div class="step__body"><span class="step__k">Этап 1 из&nbsp;4</span><h3>Требования объекта</h3><p>Изучаем задачу, назначение площадки и&nbsp;условия на&nbsp;месте: основание, нагрузки, архитектурную концепцию.</p></div>
+        </div></li>
+        <li class="step" style="--i:1"><div class="step__card">
+          <div class="step__art" data-art="calc" role="img" aria-label="Чертёж площадки, образец покрытия с размерами и калькулятор"><canvas class="step__cv"></canvas><svg data-art="calc" viewBox="0 0 360 250" aria-hidden="true"></svg></div>
+          <div class="step__body"><span class="step__k">Этап 2 из&nbsp;4</span><h3>Расчёт</h3><p>Подбираем конструкцию, толщину и&nbsp;материалы покрытия под&nbsp;проект и&nbsp;рассчитываем объект.</p></div>
+        </div></li>
+        <li class="step" style="--i:2"><div class="step__card">
+          <div class="step__art" data-art="mount" role="img" aria-label="Укладка покрытия: основание, подложка и верхний слой, который разравнивают шпателем"><canvas class="step__cv"></canvas><svg data-art="mount" viewBox="0 0 360 250" aria-hidden="true"></svg></div>
+          <div class="step__body"><span class="step__k">Этап 3 из&nbsp;4</span><h3>Монтаж</h3><p>Укладываем покрытие по&nbsp;технологии и&nbsp;контролируем параметры на&nbsp;каждом этапе работ.</p></div>
+        </div></li>
+        <li class="step" style="--i:3"><div class="step__card">
+          <div class="step__art" data-art="done" role="img" aria-label="Готовая игровая площадка с цветным покрытием и отметкой о сдаче"><canvas class="step__cv"></canvas><svg data-art="done" viewBox="0 0 360 250" aria-hidden="true"></svg></div>
+          <div class="step__body"><span class="step__k">Этап 4 из&nbsp;4</span><h3>Передача объекта</h3><p>Сдаём готовое покрытие заказчику.</p><OnlineRequest><a class="btn btn--primary btn--sm" href="/#zayavka" data-modal="calc">Рассчитать объект</a></OnlineRequest></div>
+        </div></li>
+      </ol>
+      <div class="cta-band">
+        <img class="cta-band__bg" src="/img/cta-1.webp" loading="lazy" decoding="async" alt="" width="2000" height="857">
+        <div class="cta-band__text">
+          <h2>Расскажите об&nbsp;объекте&nbsp;— подберём покрытие и&nbsp;сделаем расчёт</h2>
+        </div>
+        <div class="cta-band__act">
+          <a class="phone" href="tel:+79680969191">+7 968 096-91-91</a><a class="mail" href="mailto:office@gorodskie-pokrytiya.ru">office@gorodskie-pokrytiya.ru</a>
+          <OnlineRequest><a class="btn btn--white" href="/#zayavka" data-modal="calc">Рассчитать объект</a></OnlineRequest>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<OnlineRequest>
+  <section class="section" id="zayavka">
+    <div class="container lead__grid">
+      <div class="lead__info">
+        <h2>Рассчитаем ваш объект</h2>
+        <p>Расскажите об&nbsp;объекте: тип, адрес и&nbsp;примерная площадь. Мы перезвоним, уточним детали и&nbsp;подготовим расчёт.</p>
+        <div class="contacts">
+          <a href="tel:+79680969191"><span>Телефон</span><b>+7 968 096-91-91</b></a>
+          <a href="mailto:office@gorodskie-pokrytiya.ru"><span>Почта</span><b>office@gorodskie-pokrytiya.ru</b></a>
+          <div><span>Адрес</span><b>123112 г. Москва, Пресненская наб., д.&nbsp;12, помещ.&nbsp;3/44</b></div>
+        </div>
+      </div>
+
+      <div class="form-card" data-form-wrap>
+        <div class="form-intro"><h3>Заявка на&nbsp;расчёт</h3></div>
+        <LeadForm kind="calc" prefix="f" />
+        <div class="form-ok" role="status" aria-live="polite"><i class="ti ti-check" aria-hidden="true"></i><h3>Заявка отправлена</h3><p>Спасибо! Мы перезвоним, уточним детали и&nbsp;подготовим расчёт.</p></div>
+      </div>
+    </div>
+  </section>
+</OnlineRequest>
+</main>

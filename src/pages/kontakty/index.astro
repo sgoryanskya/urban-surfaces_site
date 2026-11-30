@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Contacts from '../../components/pages/Contacts.astro';
+import { getSiteContent } from '../../lib/content';
+const content = await getSiteContent();
+---
+<SiteLayout title="Контакты и реквизиты — Городские покрытия" description="Телефон, почта, адрес и реквизиты ООО «Городские покрытия». Обсудить объект и заказать расчёт покрытия в Москве." page="contacts" content={content}>
+  <Contacts />
+</SiteLayout>

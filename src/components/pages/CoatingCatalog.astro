@@ -1,0 +1,86 @@
+---
+import CoatingCard from '../CoatingCard.astro';
+import { baseLayer, texture, coatingPath, type Coating } from '../../lib/content';
+interface Props { coatings: Coating[] }
+const { coatings } = Astro.props;
+import OnlineRequest from '../OnlineRequest.astro';
+---
+<main id="content" tabindex="-1" class="page" data-page="coats">
+  <div class="container phead">
+    <nav class="crumbs" aria-label="Навигация по разделам"><a href="/">Главная</a><i aria-hidden="true">/</i><span aria-current="page" data-crumb>Покрытия</span></nav>
+    <div class="phead__grid">
+      <h1>Покрытия АморВей®</h1>
+      <p class="phead__lead">Резиновые и&nbsp;водопроницаемые покрытия для&nbsp;игровых и&nbsp;спортивных площадок, парков, скверов и&nbsp;набережных. Конструкцию, толщину и&nbsp;материалы подбираем под&nbsp;конкретный проект.</p>
+    </div>
+  </div>
+  <section class="section section--flush" aria-labelledby="coating-types-heading">
+    <div class="container">
+      <h2 id="coating-types-heading" class="visually-hidden">Виды покрытий</h2>
+      <div class="cgrid">
+        {coatings.map((coating) => <CoatingCard coating={coating} />)}
+        <div class="ccard ccard--pick">
+          <b>Не&nbsp;знаете, какое покрытие подойдёт?</b>
+          <p>Ответьте на&nbsp;один вопрос о&nbsp;типе объекта&nbsp;— покажем подходящие покрытия.</p>
+          <button class="btn btn--white btn--sm" type="button" data-modal="pick">Подобрать покрытие</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--tint">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Сравнение покрытий</h2>
+        <p class="sec-head__lead">Конструкция и&nbsp;назначение по&nbsp;схемам производителя. Толщины слоёв подбираем под&nbsp;проект.</p>
+      </div>
+      <div class="ctable-wrap">
+        <table class="ctable">
+          <thead><tr><th scope="col">Покрытие</th><th scope="col">Конструкция</th><th scope="col">Слои</th><th scope="col">Где применяется</th></tr></thead>
+          <tbody>
+            {coatings.map((coating) => (
+              <tr>
+                <th scope="row"><a href={coatingPath(coating.id)}><i style={{ backgroundImage: texture(coating.layers[0].mat) }}></i>{coating.title}</a></th>
+                <td>{coating.construction}</td>
+                <td>
+                  <div class="lrow">
+                    <span class="lstack" aria-hidden="true">{[...coating.layers, baseLayer].map((layer) => <i style={{ backgroundImage: texture(layer.mat), height: Math.max(7, Math.round(layer.t * .5)) + 'px' }}></i>)}</span>
+                    <span class="ltext">{coating.layers.map((layer) => <><b>{layer.name}</b>{layer.sub && <small>{layer.sub}</small>}</>)}</span>
+                  </div>
+                </td>
+                <td>{coating.purpose}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="montazh">
+    <div class="container">
+      <div class="mount">
+        <div>
+          <h2>Монтаж покрытий</h2>
+          <p>Укладываем резиновые покрытия и&nbsp;покрытия Терравей на&nbsp;объекте заказчика: от&nbsp;подготовки основания до&nbsp;передачи готового покрытия. Параметры контролируем на&nbsp;каждом этапе работ.</p>
+        </div>
+        <ol class="mount__steps">
+          <li><b>Требования объекта</b><span>Основание, нагрузки, архитектурная концепция</span></li>
+          <li><b>Расчёт</b><span>Конструкция, толщина и&nbsp;материалы покрытия</span></li>
+          <li><b>Монтаж</b><span>Укладка по&nbsp;технологии с&nbsp;контролем параметров</span></li>
+          <li><b>Передача объекта</b><span>Сдаём готовое покрытие заказчику</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <img class="cta-band__bg" src="/img/cta-2.webp" loading="lazy" decoding="async" alt="" width="2000" height="857">
+        <div class="cta-band__text"><h2>Подберём покрытие под&nbsp;ваш объект и&nbsp;сделаем расчёт</h2></div>
+        <div class="cta-band__act">
+          <a class="phone" href="tel:+79680969191">+7 968 096-91-91</a><a class="mail" href="mailto:office@gorodskie-pokrytiya.ru">office@gorodskie-pokrytiya.ru</a>
+          <OnlineRequest><a class="btn btn--white" href="/#zayavka" data-modal="calc">Рассчитать объект</a></OnlineRequest>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

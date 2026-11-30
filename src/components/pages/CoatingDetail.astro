@@ -1,0 +1,73 @@
+---
+import CoatingCard from '../CoatingCard.astro';
+import ObjectTypeTile from '../ObjectTypeTile.astro';
+import { baseLayer, nonBreaking, texture, type SiteContent, type Coating } from '../../lib/content';
+interface Props { coating: Coating; content: SiteContent }
+const { coating, content } = Astro.props;
+import OnlineRequest from '../OnlineRequest.astro';
+---
+<main id="content" tabindex="-1" class="page" data-page="coat">
+  <div class="container phead">
+    <nav class="crumbs" aria-label="Навигация по разделам"><a href="/">Главная</a><i aria-hidden="true">/</i><a href="/pokrytiya/">Покрытия</a><i aria-hidden="true">/</i><span aria-current="page" data-crumb><span>{coating.title}</span></span></nav>
+  </div>
+  <section class="section section--flush">
+    <div class="container">
+      <div class="cpage">
+        <div class="cpage__text">
+          <h1>{coating.title}</h1>
+          <p class="cpage__kind">{coating.kind}</p>
+          <p class="phead__lead">{nonBreaking(coating.desc)}</p>
+          <div class="cpage__act">
+            <OnlineRequest><a class="btn btn--primary" href="/#zayavka" data-pick-calc={coating.id}>Рассчитать объект</a></OnlineRequest>
+            <a class="btn btn--ghost" href="/pokrytiya/">Все покрытия</a>
+          </div>
+        </div>
+        <div class="cpage__art slab is-flat" id="coatPageArt" data-coating-id={coating.id} aria-label={"Разрез покрытия " + coating.title} style={{ backgroundImage: texture(coating.layers[0].mat) }}><div class="cview" role="group" aria-label="Вид образца"><button type="button" class="cview__b" data-view="layers" aria-pressed="true">Слои</button><button type="button" class="cview__b" data-view="whole" aria-pressed="false">В&nbsp;сборе</button></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--tint">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Конструкция покрытия</h2>
+        <p class="sec-head__lead">Слои сверху вниз. Толщины и&nbsp;материалы подбираем под&nbsp;основание, нагрузки и&nbsp;высоту игрового оборудования.</p>
+      </div>
+      <ol class="layers">
+        {[...coating.layers, baseLayer].map((layer, index) => (
+          <li data-reveal>
+            <div class="lblock" style={{ '--tx': texture(layer.mat), '--t': Math.max(14, Math.round(layer.t * .9)) + 'px' }}><i></i></div>
+            <div><small class="n">{index === coating.layers.length ? 'Под покрытием' : 'Слой ' + (index + 1) + ' из ' + coating.layers.length}</small><h3>{layer.name}</h3>{layer.sub && <span>{layer.sub}</span>}</div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Где применяется</h2>
+        <p class="sec-head__lead">{nonBreaking(coating.purpose)}</p>
+      </div>
+      <div class="tlinks">{content.objectTypes.filter((type) => type.coatings.includes(coating.id)).map((objectType) => <ObjectTypeTile objectType={objectType} projects={content.projects} />)}</div>
+    </div>
+  </section>
+  <section class="section section--tint">
+    <div class="container">
+      <div class="sec-head"><h2>Другие покрытия</h2></div>
+      <div class="cgrid cgrid--sm">{content.coatings.filter((item) => item.id !== coating.id).map((item) => <CoatingCard coating={item} compact />)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <img class="cta-band__bg" src="/img/cta-1.webp" loading="lazy" decoding="async" alt="" width="2000" height="857">
+        <div class="cta-band__text"><h2>Рассчитаем объект с&nbsp;этим покрытием</h2></div>
+        <div class="cta-band__act">
+          <a class="phone" href="tel:+79680969191">+7 968 096-91-91</a><a class="mail" href="mailto:office@gorodskie-pokrytiya.ru">office@gorodskie-pokrytiya.ru</a>
+          <OnlineRequest><a class="btn btn--white" href="/#zayavka" data-modal="calc">Рассчитать объект</a></OnlineRequest>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

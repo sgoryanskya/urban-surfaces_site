@@ -1,0 +1,28 @@
+{
+  "name": "urban-surfaces-site",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.18.0 <25" },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "check": "astro check",
+    "build": "astro build",
+    "release": "node scripts/release.mjs",
+    "start": "node --env-file-if-exists=.env ./dist/server/entry.mjs",
+    "indexnow": "node --env-file-if-exists=.env scripts/indexnow.mjs",
+    "leads:deliver": "node --env-file-if-exists=.env src/tasks/deliver.ts",
+    "leads:backup": "node --env-file-if-exists=.env src/tasks/backup.ts"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.1.14",
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13",
+    "nodemailer": "^10.6.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^8.0.0",
+    "typescript": "^5.9.3"
+  }
+}

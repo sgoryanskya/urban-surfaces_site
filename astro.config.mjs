@@ -1,0 +1,41 @@
+import { existsSync } from 'node:fs';
+import { loadEnvFile } from 'node:process';
+import node from '@astrojs/node';
+import sitemap from '@astrojs/sitemap';
+import { defineConfig } from 'astro/config';
+import { canonicalPath, isIndexablePath, siteOrigin } from './src/seo/pages.ts';
+
+if (existsSync('.env')) loadEnvFile('.env');
+
+export default defineConfig({
+  site: siteOrigin,
+  output: 'static',
+  publicDir: './assets',
+  adapter: node({ mode: 'standalone' }),
+  session: false,
+  security: { allowedDomains: [{ protocol: 'https', hostname: new URL(siteOrigin).hostname }] },
+  build: { redirects: false },
+  devToolbar: { enabled: false },
+  integrations: process.env.SEO_PREVIEW === '1' ? [] : [sitemap({
+    filter: (url) => isIndexablePath(new URL(url).pathname),
+    serialize: (item) => ({ ...item, url: new URL(canonicalPath(new URL(item.url).pathname), siteOrigin).href }),
+  })],
+  redirects: {
+    '/index.html': '/',
+    '/index.php': '/kontakty/',
+    '/feedback.html': '/kontakty/',
+    '/o-kompanii.html': '/o-kompanii/',
+    '/privacy.html': '/privacy/',
+    '/portfolio': '/obekty/',
+    '/tipy-obektov': '/obekty/',
+    '/4-detskie-ploschadki.html': '/obekty/kids/',
+    '/5-sportivnye-ploschadki.html': '/obekty/sport/',
+    '/6-parki-obschestvennye-prostranstva.html': '/obekty/public/',
+    '/9-parki.html': '/obekty/parks/',
+    '/amorvey-duo-and-amorvey-duo-plus.html': '/pokrytiya/duo/',
+    '/amorway-trio.html': '/pokrytiya/trio/',
+    '/amorway-epdm.html': '/pokrytiya/epdm/',
+    '/amorterra.html': '/pokrytiya/terra/',
+    '/pokrytiya/montazh': '/pokrytiya/#montazh',
+  },
+});

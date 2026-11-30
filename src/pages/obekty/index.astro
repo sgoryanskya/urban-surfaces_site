@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ObjectCatalog from '../../components/pages/ObjectCatalog.astro';
+import { getSiteContent } from '../../lib/content';
+const content = await getSiteContent();
+---
+<SiteLayout title="Объекты в Москве — Городские покрытия" description="Покрытия для игровых и спортивных площадок, парков, скверов и набережных. Фотографии объектов в Москве." page="objects" content={content}>
+  <ObjectCatalog content={content} />
+</SiteLayout>

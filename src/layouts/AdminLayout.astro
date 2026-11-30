@@ -1,0 +1,33 @@
+---
+import SiteLogo from '../components/SiteLogo.astro';
+import '../styles/admin.css';
+
+interface Props { title: string; signedIn?: boolean }
+const { title, signedIn = false } = Astro.props;
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#E3E9F3" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} — Городские покрытия</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+  </head>
+  <body>
+    <SiteLogo />
+    <header class="admin-top">
+      <div class="admin-width admin-top__row">
+        <a class="admin-brand" href={signedIn ? '/admin/leads/' : '/'} aria-label={signedIn ? 'Городские покрытия. Заявки' : 'Городские покрытия — на главную'}>
+          <svg viewBox="0 -.6 181 39.8" aria-hidden="true"><use href="#logo" /></svg>
+        </a>
+        <div class="admin-top__actions">
+          <a class="admin-link" href="/">На сайт <span aria-hidden="true">↗</span></a>
+          {signedIn && <form action="/admin/logout/" method="post"><button class="admin-link admin-logout" type="submit">Выйти</button></form>}
+        </div>
+      </div>
+    </header>
+    <slot />
+  </body>
+</html>

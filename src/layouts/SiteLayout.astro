@@ -1,0 +1,63 @@
+---
+import SiteLogo from '../components/SiteLogo.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileNav from '../components/MobileNav.astro';
+import SiteDialogs from '../components/SiteDialogs.astro';
+import SeoHead from '../components/SeoHead.astro';
+import { heroImage } from '../lib/hero-image';
+import type { SiteContent } from '../lib/content';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  page: string;
+  content: SiteContent;
+  noindex?: boolean;
+}
+
+const { title, description, page, content, noindex } = Astro.props;
+const enabled = process.env.LEADS_ENABLED === '1';
+const interactiveData = JSON.stringify({ coatings: content.coatings, objectTypes: content.objectTypes })
+  .replaceAll('<', '\\u003c');
+---
+<!doctype html>
+<html lang="ru" data-astro-site data-page={page} data-hero="2" data-online-requests={enabled ? 'enabled' : 'disabled'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#E3E9F3" />
+    <SeoHead fallbackTitle={title} fallbackDescription={description} noindex={noindex} />
+    {page === 'home' && (
+      <>
+        <link rel="preload" as="image" imagesrcset={heroImage.srcset} imagesizes={heroImage.sizes} fetchpriority="high" />
+        <link rel="preload" href="/fonts/golos-text.woff" as="font" type="font/woff" crossorigin="anonymous" />
+      </>
+    )}
+    <link rel="stylesheet" href="/css/site.css" />
+    <script is:inline>
+      window.STATIC = new URLSearchParams(location.search).has('static') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.documentElement.classList.add('js');
+      if (window.STATIC) document.documentElement.classList.add('static');
+      if (location.pathname === '/' && location.hash.startsWith('#/')) {
+        const old = location.hash.slice(2);
+        const routes = /^(pokrytiya(?:\/(duo|duoplus|trio|epdm|terra|montazh))?|obekty(?:\/(kids|sport|public|parks))?|o-kompanii|kontakty|privacy)$/;
+        if (routes.test(old)) location.replace(old === 'pokrytiya/montazh' ? '/pokrytiya/#montazh' : '/' + old + '/');
+      }
+    </script>
+  </head>
+  <body>
+    <SiteLogo />
+    <a class="skip" href="#content" data-skip>Перейти к&nbsp;содержанию</a>
+    <SiteHeader />
+    <slot />
+    <SiteFooter />
+    <MobileNav />
+    <SiteDialogs />
+    <script is:inline type="application/json" id="site-content" set:html={interactiveData}></script>
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

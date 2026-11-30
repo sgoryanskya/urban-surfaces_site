@@ -1,0 +1,13 @@
+.astro/
+.data/
+.DS_Store
+.env
+.env.*
+!.env.example
+.playwright-cli/
+dist/
+/index.html
+node_modules/
+/output/
+*.sqlite
+*.sqlite-*

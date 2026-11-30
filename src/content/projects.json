@@ -1,0 +1,142 @@
+[
+  {
+    "id": "obj-salut",
+    "order": 0,
+    "type": "kids",
+    "title": "Игровая площадка «Салют», ЦПКиО им. Горького",
+    "photos": [
+      {
+        "file": "obj-11.webp",
+        "alt": "Игровая площадка «Салют», ЦПКиО им. Горького",
+        "width": 950,
+        "height": 736
+      },
+      {
+        "file": "obj-12.webp",
+        "alt": "Игровая площадка «Салют», ЦПКиО им. Горького",
+        "width": 950,
+        "height": 736
+      }
+    ]
+  },
+  {
+    "id": "obj-luzh-kids",
+    "order": 1,
+    "type": "kids",
+    "title": "Игровая площадка, «Лужники»",
+    "photos": [
+      {
+        "file": "obj-13.webp",
+        "alt": "Игровая площадка, «Лужники»",
+        "width": 950,
+        "height": 736
+      },
+      {
+        "file": "obj-14.webp",
+        "alt": "Игровая площадка, «Лужники»",
+        "width": 950,
+        "height": 736
+      }
+    ]
+  },
+  {
+    "id": "obj-workout",
+    "order": 2,
+    "type": "sport",
+    "title": "Зоны воркаут, «Лужники»",
+    "photos": [
+      {
+        "file": "obj-9.webp",
+        "alt": "Зоны воркаут, «Лужники»",
+        "width": 950,
+        "height": 736
+      },
+      {
+        "file": "photo-3.webp",
+        "alt": "Зоны воркаут, «Лужники»",
+        "width": 950,
+        "height": 736
+      }
+    ]
+  },
+  {
+    "id": "obj-vorob",
+    "order": 3,
+    "type": "public",
+    "title": "Беговая дорожка, Воробьёвская набережная",
+    "photos": [
+      {
+        "file": "obj-5.webp",
+        "alt": "Беговая дорожка, Воробьёвская набережная",
+        "width": 950,
+        "height": 736
+      },
+      {
+        "file": "obj-6.webp",
+        "alt": "Беговая дорожка, Воробьёвская набережная",
+        "width": 950,
+        "height": 736
+      }
+    ]
+  },
+  {
+    "id": "obj-alley",
+    "order": 4,
+    "type": "public",
+    "title": "«Аллея славы»",
+    "photos": [
+      {
+        "file": "obj-7.webp",
+        "alt": "«Аллея славы»",
+        "width": 950,
+        "height": 736
+      },
+      {
+        "file": "obj-8.webp",
+        "alt": "«Аллея славы»",
+        "width": 950,
+        "height": 736
+      }
+    ]
+  },
+  {
+    "id": "obj-yauza",
+    "order": 5,
+    "type": "parks",
+    "title": "Парк «Яуза»",
+    "photos": [
+      {
+        "file": "obj-1.webp",
+        "alt": "Парк «Яуза»",
+        "width": 950,
+        "height": 736
+      },
+      {
+        "file": "photo-4.webp",
+        "alt": "Парк «Яуза»",
+        "width": 950,
+        "height": 736
+      }
+    ]
+  },
+  {
+    "id": "obj-pokrov",
+    "order": 6,
+    "type": "parks",
+    "title": "Парк «Покровское-Стрешнево»",
+    "photos": [
+      {
+        "file": "obj-3.webp",
+        "alt": "Парк «Покровское-Стрешнево»",
+        "width": 950,
+        "height": 736
+      },
+      {
+        "file": "obj-4.webp",
+        "alt": "Парк «Покровское-Стрешнево»",
+        "width": 950,
+        "height": 736
+      }
+    ]
+  }
+]

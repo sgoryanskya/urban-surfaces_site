@@ -1,0 +1,57 @@
+---
+import { canonicalPath, getSeoPage, isIndexablePath, shareImageHeight, shareImageWidth, siteName, siteOrigin } from '../seo/pages';
+import { structuredData } from '../seo/structured-data';
+
+interface Props {
+  fallbackTitle: string;
+  fallbackDescription: string;
+  noindex?: boolean;
+}
+
+const { fallbackTitle, fallbackDescription, noindex } = Astro.props;
+const pathname = canonicalPath(Astro.url.pathname);
+const seo = getSeoPage(pathname);
+const title = seo?.title ?? fallbackTitle;
+const description = seo?.description ?? fallbackDescription;
+const canonical = seo ? new URL(pathname, siteOrigin).href : undefined;
+const image = seo ? new URL('/seo/' + seo.cover.id + '.jpg', siteOrigin).href : undefined;
+const imageAlt = seo?.cover.lines.join(' ');
+const preview = import.meta.env.DEV || process.env.SEO_PREVIEW === '1';
+const publicIndex = !preview && !noindex && isIndexablePath(pathname);
+const graph = seo && seo.indexable !== false && image
+  ? JSON.stringify(structuredData(pathname, seo, image)).replaceAll('<', '\\u003c')
+  : undefined;
+const yandexVerification = publicIndex && pathname === '/' ? process.env.YANDEX_VERIFICATION?.trim() : undefined;
+const googleVerification = publicIndex && pathname === '/' ? process.env.GOOGLE_SITE_VERIFICATION?.trim() : undefined;
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+{seo?.keywords.length ? <meta name="keywords" content={seo.keywords.join(', ')} /> : null}
+<meta name="robots" content={publicIndex ? 'index, follow, max-image-preview:large' : 'noindex, follow'} />
+{canonical && <link rel="canonical" href={canonical} />}
+{yandexVerification && <meta name="yandex-verification" content={yandexVerification} />}
+{googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+{canonical && image && (
+  <>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={String(shareImageWidth)} />
+    <meta property="og:image:height" content={String(shareImageHeight)} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+  </>
+)}
+{graph && <script is:inline type="application/ld+json" set:html={graph}></script>}

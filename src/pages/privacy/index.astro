@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Privacy from '../../components/pages/Privacy.astro';
+import { getSiteContent } from '../../lib/content';
+const content = await getSiteContent();
+---
+<SiteLayout title="Политика конфиденциальности — Городские покрытия" description="Политика обработки персональных данных ООО «Городские покрытия»." page="privacy" content={content}>
+  <Privacy />
+</SiteLayout>

@@ -1,0 +1,78 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import {
+  adminConfigured, adminDestination, adminLogin, clearLoginFailures, hasAdminSession,
+  loginRetryAfter, recordLoginFailure, startAdminSession, verifyAdmin,
+} from '../../lib/server/admin-auth';
+import { readUrlEncodedForm } from '../../lib/server/form-body';
+
+export const prerender = false;
+
+const { request, cookies, url } = Astro;
+const configured = adminConfigured();
+let destination = adminDestination(url.searchParams.get('next'));
+let username = '';
+let error = '';
+
+if (!configured) {
+  Astro.response.status = 503;
+  error = 'Вход временно недоступен.';
+} else if (request.method === 'POST') {
+  const isForm = request.headers.get('content-type')?.split(';')[0] === 'application/x-www-form-urlencoded';
+  const fields = isForm ? await readUrlEncodedForm(request, 4096).catch(() => null) : null;
+  const login = fields?.get('username') ?? '';
+  const password = fields?.get('password') ?? '';
+  username = login.slice(0, 128);
+  destination = adminDestination(fields?.get('next') ?? null);
+  const client = Astro.clientAddress;
+  const retryAfter = loginRetryAfter(client);
+
+  if (retryAfter > 0) {
+    Astro.response.status = 429;
+    Astro.response.headers.set('Retry-After', String(retryAfter));
+    error = 'Слишком много попыток. Попробуйте через несколько минут.';
+  } else if (!fields) {
+    Astro.response.status = 400;
+    error = 'Заполните поля и попробуйте снова.';
+  } else if (verifyAdmin(login, password)) {
+    clearLoginFailures(client);
+    startAdminSession(cookies, url);
+    return Astro.redirect(destination, 303);
+  } else {
+    recordLoginFailure(client);
+    Astro.response.status = 401;
+    error = 'Проверьте логин и пароль.';
+  }
+} else if (request.method === 'GET' || request.method === 'HEAD') {
+  if (hasAdminSession(cookies)) return Astro.redirect(destination, 302);
+} else {
+  return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD, POST' } });
+}
+---
+<AdminLayout title="Вход в админку">
+  <main class="admin-width admin-signin">
+    <div class="admin-signin__panel">
+      <section class="admin-signin__content" aria-labelledby="admin-signin-title">
+        <h1 id="admin-signin-title">Вход в админку</h1>
+        {configured ? (
+          <form class="admin-signin__form" action={adminLogin} method="post" aria-describedby={error ? 'admin-signin-error' : undefined}>
+            <input name="next" type="hidden" value={destination} />
+            <div class="admin-signin__field">
+              <label for="admin-username">Логин</label>
+              <input id="admin-username" name="username" type="text" value={username} autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="128" required />
+            </div>
+            <div class="admin-signin__field">
+              <label for="admin-password">Пароль</label>
+              <input id="admin-password" name="password" type="password" autocomplete="current-password" maxlength="512" required />
+            </div>
+            {error && <p class="admin-signin__error" id="admin-signin-error" role="alert">{error}</p>}
+            <button class="admin-signin__submit" type="submit">Войти <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></button>
+          </form>
+        ) : <p class="admin-signin__error" role="alert">{error}</p>}
+      </section>
+      <div class="admin-signin__visual" aria-hidden="true">
+        <img src="/img/hero-768.webp" srcset="/img/hero-768.webp 768w, /img/hero-1280.webp 1280w" sizes="(max-width: 700px) 90vw, 580px" width="1280" height="724" alt="" decoding="async" />
+      </div>
+    </div>
+  </main>
+</AdminLayout>

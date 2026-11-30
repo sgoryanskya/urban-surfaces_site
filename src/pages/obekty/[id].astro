@@ -1,0 +1,14 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ObjectDetail from '../../components/pages/ObjectDetail.astro';
+import { getSiteContent } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const content = await getSiteContent();
+  return content.objectTypes.map((objectType) => ({ params: { id: objectType.id }, props: { objectType, content } }));
+}
+const { objectType, content } = Astro.props;
+---
+<SiteLayout title={objectType.title + ' — Городские покрытия'} description={objectType.lead} page="otype" content={content}>
+  <ObjectDetail objectType={objectType} content={content} />
+</SiteLayout>
