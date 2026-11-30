@@ -774,7 +774,9 @@ html.js:not(.static) .steps.is-in .step__art { transform: none; }
   .lead__info > p { font-size: 1rem; }
   .form { grid-template-columns: 1fr; }
   .form-card { margin: 0 calc(var(--gutter) * -1); border-radius: 0; padding: var(--s-6) var(--gutter); }
-  .footer__grid { grid-template-columns: 1fr 1fr; gap: var(--s-6) var(--s-5); }
+  .footer { text-align: center; }
+  .footer__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .footer__logo, .footer__about p { margin-inline: auto; }
   .footer__contacts { grid-column: 1 / -1; display: block; }
   .footer__contacts a.phone { margin-bottom: var(--s-4); }
 
@@ -1745,7 +1747,7 @@ html.static .ahero--a .ahero__bg, html.static .ahero--k .ahero__bg { transform: 
 .footer__bottom { flex-wrap: nowrap; align-items: flex-start; }
 .footer__bottom > a { flex: none; }
 .footer__bottom .footer__req { flex: 1 1 auto; gap: 6px var(--s-6); }
-@media (max-width: 640px) { .footer__bottom { flex-wrap: wrap; } }
+@media (max-width: 640px) { .footer__bottom { align-items: center; } }
 @keyframes brand-run { to { transform: translate3d(-50%, 0, 0); } }
 html.static .footer__run { animation: none; }
 @media (prefers-reduced-motion: reduce) { .footer__run { animation: none; } }
