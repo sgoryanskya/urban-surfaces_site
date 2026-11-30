@@ -1,21 +1,22 @@
 ---
+import { sitePath } from '../../lib/site-path';
 import OnlineRequest from '../OnlineRequest.astro';
 import Principles from '../Principles.astro';
 ---
 <main id="content" tabindex="-1" class="page" data-page="about">
   <section class="ahero ahero--a">
-    <img class="ahero__bg" src="/img/bg-about-1280.webp" srcset="/img/bg-about-768.webp 768w, /img/bg-about-1280.webp 1280w, /img/bg-about.webp 2000w" sizes="100vw" fetchpriority="high" decoding="async" alt="" aria-hidden="true" width="2000" height="1131">
+    <img class="ahero__bg" src={sitePath('/img/bg-about-1280.webp')} srcset={`${sitePath('/img/bg-about-768.webp')} 768w, ${sitePath('/img/bg-about-1280.webp')} 1280w, ${sitePath('/img/bg-about.webp')} 2000w`} sizes="100vw" fetchpriority="high" decoding="async" alt="" aria-hidden="true" width="2000" height="1131">
     <div class="container ahero__inner">
-      <nav class="crumbs crumbs--light" aria-label="Навигация по разделам"><a href="/">Главная</a><i aria-hidden="true">/</i><span aria-current="page" data-crumb>О&nbsp;компании</span></nav>
+      <nav class="crumbs crumbs--light" aria-label="Навигация по разделам"><a href={sitePath('/')}>Главная</a><i aria-hidden="true">/</i><span aria-current="page" data-crumb>О&nbsp;компании</span></nav>
       <div class="ahero__row">
         <div class="ahero__text" data-reveal><h1>О компании <span>«Городские покрытия»</span></h1><p>Опыт крупнейших объектов благоустройства Москвы и&nbsp;глубокая экспертиза в&nbsp;покрытиях.</p></div>
-        <div class="ahero__act" data-reveal><OnlineRequest><button class="btn btn--primary" type="button" data-modal="calc">Рассчитать объект <i class="ti ti-arrow-right" aria-hidden="true"></i></button></OnlineRequest><a class="btn btn--glass" href="/obekty/">Смотреть объекты</a></div>
+        <div class="ahero__act" data-reveal><OnlineRequest><button class="btn btn--primary" type="button" data-modal="calc">Рассчитать объект <i class="ti ti-arrow-right" aria-hidden="true"></i></button></OnlineRequest><a class="btn btn--glass" href={sitePath('/obekty/')}>Смотреть объекты</a></div>
       </div>
     </div>
   </section>
   <section class="section section--flush">
     <div class="container about-intro">
-      <figure class="about-intro__ph" data-reveal><img src="/img/hero-yauza.webp" loading="lazy" decoding="async" alt="Парк «Яуза» сверху: цветные покрытия игровой площадки" width="1898" height="1472"><figcaption>Парк «Яуза», Москва</figcaption></figure>
+      <figure class="about-intro__ph" data-reveal><img src={sitePath('/img/hero-yauza.webp')} loading="lazy" decoding="async" alt="Парк «Яуза» сверху: цветные покрытия игровой площадки" width="1898" height="1472"><figcaption>Парк «Яуза», Москва</figcaption></figure>
       <div class="bento">
         <div class="bento__c bento__c--a" data-reveal><span class="bento__tex" aria-hidden="true"></span><b>500<sup>+</sup></b><span>объектов в&nbsp;Москве и&nbsp;Московской области реализовала команда</span></div>
         <div class="bento__c bento__c--b" data-reveal><div class="bento__top"><b>10</b><span class="bento__bars" aria-hidden="true"><i style="--i:0;--h:30%"></i><i style="--i:1;--h:37%"></i><i style="--i:2;--h:45%"></i><i style="--i:3;--h:53%"></i><i style="--i:4;--h:61%"></i><i style="--i:5;--h:68%"></i><i style="--i:6;--h:76%"></i><i style="--i:7;--h:84%"></i><i style="--i:8;--h:92%"></i><i style="--i:9;--h:100%"></i></span></div><span>лет опыта команды в&nbsp;устройстве резиновых покрытий</span></div>
@@ -28,11 +29,11 @@ import Principles from '../Principles.astro';
     <div class="container">
       <div class="sec-head"><h2>Чем занимаемся</h2><p class="sec-head__lead">Устраиваем безопасные покрытия для&nbsp;объектов городской среды любого масштаба&nbsp;— от&nbsp;дворовой площадки до&nbsp;парка и&nbsp;набережной.</p></div>
       <ul class="kinds2">
-        <li data-reveal><figure><img src="/img/obj-11.webp" loading="lazy" decoding="async" alt="" width="950" height="736"></figure><span>Игровые площадки</span></li>
-        <li data-reveal><figure><img src="/img/obj-9.webp" loading="lazy" decoding="async" alt="" width="950" height="736"></figure><span>Спортивные площадки</span></li>
-        <li data-reveal><figure><img src="/img/obj-3.webp" loading="lazy" decoding="async" alt="" width="950" height="736"></figure><span>Парки и&nbsp;скверы</span></li>
-        <li data-reveal><figure><img src="/img/obj-5.webp" loading="lazy" decoding="async" alt="" width="950" height="736"></figure><span>Набережные</span></li>
-        <li data-reveal><figure><img src="/img/obj-7.webp" loading="lazy" decoding="async" alt="" width="950" height="736"></figure><span>Общественные пространства</span></li>
+        <li data-reveal><figure><img src={sitePath('/img/obj-11.webp')} loading="lazy" decoding="async" alt="" width="950" height="736"></figure><span>Игровые площадки</span></li>
+        <li data-reveal><figure><img src={sitePath('/img/obj-9.webp')} loading="lazy" decoding="async" alt="" width="950" height="736"></figure><span>Спортивные площадки</span></li>
+        <li data-reveal><figure><img src={sitePath('/img/obj-3.webp')} loading="lazy" decoding="async" alt="" width="950" height="736"></figure><span>Парки и&nbsp;скверы</span></li>
+        <li data-reveal><figure><img src={sitePath('/img/obj-5.webp')} loading="lazy" decoding="async" alt="" width="950" height="736"></figure><span>Набережные</span></li>
+        <li data-reveal><figure><img src={sitePath('/img/obj-7.webp')} loading="lazy" decoding="async" alt="" width="950" height="736"></figure><span>Общественные пространства</span></li>
         <li class="kinds2__more" data-reveal><div class="kinds2__box"><span class="kinds__ic"><i class="ti ti-plus" aria-hidden="true"></i></span><span>А&nbsp;также образовательные объекты, дворовые территории, архитектурные и&nbsp;нестандартные проекты</span></div></li>
       </ul>
     </div>
@@ -73,11 +74,11 @@ import Principles from '../Principles.astro';
   <section class="section">
     <div class="container">
       <div class="cta-band">
-        <img class="cta-band__bg" src="/img/cta-2.webp" loading="lazy" decoding="async" alt="" width="2000" height="857">
+        <img class="cta-band__bg" src={sitePath('/img/cta-2.webp')} loading="lazy" decoding="async" alt="" width="2000" height="857">
         <div class="cta-band__text"><h2>Обсудим ваш объект</h2></div>
         <div class="cta-band__act">
           <a class="phone" href="tel:+79680969191">+7 968 096-91-91</a><a class="mail" href="mailto:office@gorodskie-pokrytiya.ru">office@gorodskie-pokrytiya.ru</a>
-          <OnlineRequest><a class="btn btn--white" href="/#zayavka" data-modal="calc">Рассчитать объект</a></OnlineRequest>
+          <OnlineRequest><a class="btn btn--white" href={sitePath('/#zayavka')} data-modal="calc">Рассчитать объект</a></OnlineRequest>
         </div>
       </div>
     </div>

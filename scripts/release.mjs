@@ -29,7 +29,7 @@ function run(command, arguments_, cwd, env) {
 }
 
 const leadsEnabled = process.env.LEADS_ENABLED === '1' ? '1' : '0';
-const buildEnv = { ...process.env, SEO_PREVIEW: '0', LEADS_ENABLED: leadsEnabled, LEADS_DEMO: '0' };
+const buildEnv = { ...process.env, GP_PAGES_PREVIEW: '0', SEO_PREVIEW: '0', LEADS_ENABLED: leadsEnabled, LEADS_DEMO: '0' };
 await mkdir(output, { recursive: true });
 // Astro resolves externalized packages from the build directory during prerendering.
 const workspace = await mkdtemp(join(output, '.build-'));

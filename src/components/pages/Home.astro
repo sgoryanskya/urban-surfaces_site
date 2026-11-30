@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../../lib/site-path';
 import LeadForm from '../LeadForm.astro';
 import OnlineRequest from '../OnlineRequest.astro';
 import Principles from '../Principles.astro';
@@ -13,7 +14,7 @@ import { heroImage } from '../../lib/hero-image';
       <h1>Устройство резиновых покрытий <span class="mute">для&nbsp;городской среды</span></h1>
       <p class="hero__lead">Игровые и&nbsp;спортивные площадки, парки, скверы и&nbsp;набережные в&nbsp;Москве и&nbsp;Московской области. Подбираем конструкцию покрытия под&nbsp;задачу объекта, делаем расчёт и&nbsp;монтаж.</p>
       <div class="hero__actions">
-        <OnlineRequest><a class="btn btn--primary" href="/#zayavka" data-modal="calc">Рассчитать объект</a></OnlineRequest>
+        <OnlineRequest><a class="btn btn--primary" href={sitePath('/#zayavka')} data-modal="calc">Рассчитать объект</a></OnlineRequest>
         <a class="btn btn--ghost" href="#pokrytiya" data-modal="pick">Подобрать покрытие</a>
       </div>
     </div>
@@ -80,32 +81,32 @@ import { heroImage } from '../../lib/hero-image';
       <div class="otype" id="otype" aria-live="polite"></div>
 
       <div class="ogrid is-all" id="ogrid">
-        <a class="obj obj--xl" href="/obekty/parks/" data-t="parks">
-          <img src="/img/obj-1.webp" loading="lazy" decoding="async" alt="Парк «Яуза» сверху: цветные покрытия игровой площадки" width="949" height="736">
+        <a class="obj obj--xl" href={sitePath('/obekty/parks/')} data-t="parks">
+          <img src={sitePath('/img/obj-1.webp')} loading="lazy" decoding="async" alt="Парк «Яуза» сверху: цветные покрытия игровой площадки" width="949" height="736">
           <div class="obj__body"><span class="obj__tag">Парк</span><h3>Парк «Яуза»</h3></div>
         </a>
-        <a class="obj" href="/obekty/kids/" data-t="kids">
-          <img src="/img/obj-11.webp" loading="lazy" decoding="async" alt="Игровая площадка «Салют» в ЦПКиО им. Горького" width="950" height="736" data-thumb="kids">
+        <a class="obj" href={sitePath('/obekty/kids/')} data-t="kids">
+          <img src={sitePath('/img/obj-11.webp')} loading="lazy" decoding="async" alt="Игровая площадка «Салют» в ЦПКиО им. Горького" width="950" height="736" data-thumb="kids">
           <div class="obj__body"><span class="obj__tag">Игровая площадка</span><h3>«Салют», ЦПКиО им.&nbsp;Горького</h3></div>
         </a>
-        <a class="obj" href="/obekty/parks/" data-t="parks">
-          <img src="/img/obj-4.webp" loading="lazy" decoding="async" alt="Парк «Покровское-Стрешнево»: игровая площадка с цветным покрытием" width="950" height="736" data-thumb="parks">
+        <a class="obj" href={sitePath('/obekty/parks/')} data-t="parks">
+          <img src={sitePath('/img/obj-4.webp')} loading="lazy" decoding="async" alt="Парк «Покровское-Стрешнево»: игровая площадка с цветным покрытием" width="950" height="736" data-thumb="parks">
           <div class="obj__body"><span class="obj__tag">Парк</span><h3>Парк «Покровское-Стрешнево»</h3></div>
         </a>
-        <a class="obj" href="/obekty/public/" data-t="public">
-          <img src="/img/obj-5.webp" loading="lazy" decoding="async" alt="Беговая дорожка на Воробьёвской набережной" width="950" height="736">
+        <a class="obj" href={sitePath('/obekty/public/')} data-t="public">
+          <img src={sitePath('/img/obj-5.webp')} loading="lazy" decoding="async" alt="Беговая дорожка на Воробьёвской набережной" width="950" height="736">
           <div class="obj__body"><span class="obj__tag">Общественное пространство</span><h3>Беговая дорожка, Воробьёвская набережная</h3></div>
         </a>
-        <a class="obj" href="/obekty/public/" data-t="public">
-          <img src="/img/obj-7.webp" loading="lazy" decoding="async" alt="«Аллея славы»: водопроницаемое покрытие дорожек" width="950" height="736" data-thumb="public">
+        <a class="obj" href={sitePath('/obekty/public/')} data-t="public">
+          <img src={sitePath('/img/obj-7.webp')} loading="lazy" decoding="async" alt="«Аллея славы»: водопроницаемое покрытие дорожек" width="950" height="736" data-thumb="public">
           <div class="obj__body"><span class="obj__tag">Общественное пространство</span><h3>«Аллея славы»</h3></div>
         </a>
-        <a class="obj" href="/obekty/kids/" data-t="kids">
-          <img src="/img/obj-13.webp" loading="lazy" decoding="async" alt="Игровая площадка в «Лужниках»" width="953" height="737">
+        <a class="obj" href={sitePath('/obekty/kids/')} data-t="kids">
+          <img src={sitePath('/img/obj-13.webp')} loading="lazy" decoding="async" alt="Игровая площадка в «Лужниках»" width="953" height="737">
           <div class="obj__body"><span class="obj__tag">Игровая площадка</span><h3>Игровая площадка, «Лужники»</h3></div>
         </a>
-        <a class="obj" href="/obekty/sport/" data-t="sport">
-          <img src="/img/obj-9.webp" loading="lazy" decoding="async" alt="Воркаут-зона в «Лужниках»" width="953" height="737" data-thumb="sport">
+        <a class="obj" href={sitePath('/obekty/sport/')} data-t="sport">
+          <img src={sitePath('/img/obj-9.webp')} loading="lazy" decoding="async" alt="Воркаут-зона в «Лужниках»" width="953" height="737" data-thumb="sport">
           <div class="obj__body"><span class="obj__tag">Спортивная площадка</span><h3>Зоны воркаут, «Лужники»</h3></div>
         </a>
         <div class="obj obj--cta">
@@ -121,8 +122,8 @@ import { heroImage } from '../../lib/hero-image';
     <div class="container">
       <div class="sec-head"><h2>Работали на&nbsp;крупных объектах Москвы</h2></div>
         <ul class="clients__grid">
-          <li class="client"><img src="/img/logo-gorky.png" loading="lazy" decoding="async" alt="Парк Горького" width="704" height="96"><span>Парк</span></li>
-          <li class="client"><img src="/img/logo-luzhniki.png" loading="lazy" decoding="async" alt="Лужники" width="734" height="91"><span>Спорткомплекс</span></li>
+          <li class="client"><img src={sitePath('/img/logo-gorky.png')} loading="lazy" decoding="async" alt="Парк Горького" width="704" height="96"><span>Парк</span></li>
+          <li class="client"><img src={sitePath('/img/logo-luzhniki.png')} loading="lazy" decoding="async" alt="Лужники" width="734" height="91"><span>Спорткомплекс</span></li>
           <li class="client client--txt"><b>Парк «Яуза»</b><span>Парк</span></li>
           <li class="client client--txt"><b>Покровское-<wbr>Стрешнево</b><span>Парк</span></li>
           <li class="client client--txt"><b>Воробьёвская набережная</b><span>Набережная</span></li>
@@ -138,7 +139,7 @@ import { heroImage } from '../../lib/hero-image';
       </div>
       <div class="aud-grid">
         <article class="aud">
-          <div class="aud__media"><img src="/img/obj-6.webp" loading="lazy" decoding="async" alt="Воробьёвская набережная: беговая дорожка с красным покрытием" width="950" height="736"></div>
+          <div class="aud__media"><img src={sitePath('/img/obj-6.webp')} loading="lazy" decoding="async" alt="Воробьёвская набережная: беговая дорожка с красным покрытием" width="950" height="736"></div>
           <div class="aud__body">
             <h3>Государственным заказчикам</h3>
             <p>Сделаем расчёт под&nbsp;требования вашего объекта и&nbsp;предоставим реквизиты для&nbsp;проверки подрядчика.</p>
@@ -146,7 +147,7 @@ import { heroImage } from '../../lib/hero-image';
           </div>
         </article>
         <article class="aud">
-          <div class="aud__media"><img src="/img/obj-8.webp" loading="lazy" decoding="async" alt="«Аллея славы»: водопроницаемое покрытие у павильона" width="950" height="736"></div>
+          <div class="aud__media"><img src={sitePath('/img/obj-8.webp')} loading="lazy" decoding="async" alt="«Аллея славы»: водопроницаемое покрытие у павильона" width="950" height="736"></div>
           <div class="aud__body">
             <h3>Подрядчикам</h3>
             <p>Уложим покрытие на&nbsp;вашем объекте: подберём конструкцию под&nbsp;основание и&nbsp;нагрузки, проконтролируем каждый этап работ.</p>
@@ -154,7 +155,7 @@ import { heroImage } from '../../lib/hero-image';
           </div>
         </article>
         <article class="aud">
-          <div class="aud__media"><img src="/img/obj-3.webp" loading="lazy" decoding="async" alt="Игровая площадка с цветным резиновым покрытием" width="950" height="736"></div>
+          <div class="aud__media"><img src={sitePath('/img/obj-3.webp')} loading="lazy" decoding="async" alt="Игровая площадка с цветным резиновым покрытием" width="950" height="736"></div>
           <div class="aud__body">
             <h3>Частным клиентам</h3>
             <p>Игровые и&nbsp;спортивные площадки, дворовые территории. Поможем выбрать покрытие и&nbsp;сделаем расчёт по&nbsp;адресу и&nbsp;площади.</p>
@@ -200,8 +201,8 @@ import { heroImage } from '../../lib/hero-image';
               <ol class="stage__legend" id="cLegend"></ol>
             </div>
             <div class="stage__cta">
-              <OnlineRequest><a class="btn btn--primary" href="/#zayavka" id="cCalc">Рассчитать с&nbsp;этим покрытием</a></OnlineRequest>
-              <a class="btn btn--ghost" href="/pokrytiya/">Все покрытия</a>
+              <OnlineRequest><a class="btn btn--primary" href={sitePath('/#zayavka')} id="cCalc">Рассчитать с&nbsp;этим покрытием</a></OnlineRequest>
+              <a class="btn btn--ghost" href={sitePath('/pokrytiya/')}>Все покрытия</a>
             </div>
             <div class="cstep">
               <button class="cstep__b" type="button" data-cstep="-1"><small>Предыдущее</small><b class="cstep__name">Terra</b></button>
@@ -247,17 +248,17 @@ import { heroImage } from '../../lib/hero-image';
         </div></li>
         <li class="step" style="--i:3"><div class="step__card">
           <div class="step__art" data-art="done" role="img" aria-label="Готовая игровая площадка с цветным покрытием и отметкой о сдаче"><canvas class="step__cv"></canvas><svg data-art="done" viewBox="0 0 360 250" aria-hidden="true"></svg></div>
-          <div class="step__body"><span class="step__k">Этап 4 из&nbsp;4</span><h3>Передача объекта</h3><p>Сдаём готовое покрытие заказчику.</p><OnlineRequest><a class="btn btn--primary btn--sm" href="/#zayavka" data-modal="calc">Рассчитать объект</a></OnlineRequest></div>
+          <div class="step__body"><span class="step__k">Этап 4 из&nbsp;4</span><h3>Передача объекта</h3><p>Сдаём готовое покрытие заказчику.</p><OnlineRequest><a class="btn btn--primary btn--sm" href={sitePath('/#zayavka')} data-modal="calc">Рассчитать объект</a></OnlineRequest></div>
         </div></li>
       </ol>
       <div class="cta-band">
-        <img class="cta-band__bg" src="/img/cta-1.webp" loading="lazy" decoding="async" alt="" width="2000" height="857">
+        <img class="cta-band__bg" src={sitePath('/img/cta-1.webp')} loading="lazy" decoding="async" alt="" width="2000" height="857">
         <div class="cta-band__text">
           <h2>Расскажите об&nbsp;объекте&nbsp;— подберём покрытие и&nbsp;сделаем расчёт</h2>
         </div>
         <div class="cta-band__act">
           <a class="phone" href="tel:+79680969191">+7 968 096-91-91</a><a class="mail" href="mailto:office@gorodskie-pokrytiya.ru">office@gorodskie-pokrytiya.ru</a>
-          <OnlineRequest><a class="btn btn--white" href="/#zayavka" data-modal="calc">Рассчитать объект</a></OnlineRequest>
+          <OnlineRequest><a class="btn btn--white" href={sitePath('/#zayavka')} data-modal="calc">Рассчитать объект</a></OnlineRequest>
         </div>
       </div>
     </div>

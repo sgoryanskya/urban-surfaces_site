@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { sitePath } from './site-path';
 
 export type Coating = CollectionEntry<'coatings'>['data'] & { id: string };
 export type ObjectType = CollectionEntry<'objectTypes'>['data'] & { id: string };
@@ -23,8 +24,8 @@ export async function getSiteContent() {
 
 export type SiteContent = Awaited<ReturnType<typeof getSiteContent>>;
 
-export const coatingPath = (id: string) => `/pokrytiya/${id}/`;
-export const objectPath = (id: string) => `/obekty/${id}/`;
+export const coatingPath = (id: string) => sitePath(`/pokrytiya/${id}/`);
+export const objectPath = (id: string) => sitePath(`/obekty/${id}/`);
 
 export const nonBreaking = (value: string) =>
   value.replace(/ (в|и|с|к|по|на|для|до|от|под|не|а|о|об|из|за|у) /g, ' $1\u00a0');

@@ -1,5 +1,6 @@
 import type { Coating, ObjectType } from '../lib/content';
 import { baseLayer, swatch, texture } from '../lib/material-display';
+import { sitePath } from '../lib/site-path';
 import { $, $$, arrowTabs, motion, whenNear } from './dom';
 import { resetForms, setupForms } from './forms';
 import { initHero } from './hero';
@@ -8,7 +9,7 @@ const data = JSON.parse($('#site-content')?.textContent ?? '{}') as { coatings: 
 const coatings = new Map(data.coatings.map((coating) => [coating.id, coating]));
 const objectTypes = new Map(data.objectTypes.map((type) => [type.id, type]));
 const enabled = document.documentElement.dataset.onlineRequests === 'enabled';
-const image = (file: string) => `url('/img/${file}')`;
+const image = (file: string) => `url('${sitePath(`/img/${file}`)}')`;
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
   const node = document.createElement(tag);
@@ -213,7 +214,7 @@ document.addEventListener('click', (event) => {
   const trigger = event.target.closest<HTMLElement>('[data-close-modal], [data-modal], [data-pick-calc], [data-coat-modal], #mcoatCalc, #mcoatShow, #cCalc');
   if (!trigger) return;
 
-  if (trigger.id === 'mcoatShow') { location.assign(`/pokrytiya/${currentCoat}/`); return; }
+  if (trigger.id === 'mcoatShow') { location.assign(sitePath(`/pokrytiya/${currentCoat}/`)); return; }
   if (trigger.hasAttribute('data-close-modal') && currentDialog) return closeDialog(currentDialog);
   event.preventDefault();
   if (trigger.dataset.coatModal) return openCoating(trigger.dataset.coatModal, trigger);

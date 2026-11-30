@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../../lib/site-path';
 import ObjectCard from '../ObjectCard.astro';
 import ObjectTypeTile from '../ObjectTypeTile.astro';
 import type { SiteContent } from '../../lib/content';
@@ -9,7 +10,7 @@ import OnlineRequest from '../OnlineRequest.astro';
 <main id="content" tabindex="-1" class="page" data-page="objects">
   <section class="ahero ahero--o">
     <div class="container ahero__inner">
-      <nav class="crumbs crumbs--light" aria-label="Навигация по разделам"><a href="/">Главная</a><i aria-hidden="true">/</i><span aria-current="page" data-crumb>Объекты</span></nav>
+      <nav class="crumbs crumbs--light" aria-label="Навигация по разделам"><a href={sitePath('/')}>Главная</a><i aria-hidden="true">/</i><span aria-current="page" data-crumb>Объекты</span></nav>
       <div class="ahero__layout">
         <div class="ahero__text" data-reveal>
           <h1>Объекты в&nbsp;Москве</h1>
@@ -17,7 +18,7 @@ import OnlineRequest from '../OnlineRequest.astro';
           <div class="ahero__act"><OnlineRequest><button class="btn btn--primary" type="button" data-modal="calc">Рассчитать объект <i class="ti ti-arrow-right" aria-hidden="true"></i></button></OnlineRequest><button class="btn btn--glass" type="button" data-modal="pick">Подобрать покрытие</button></div>
         </div>
         <figure class="ahero__photo">
-          <img src="/img/obj-6.webp" decoding="async" alt="Беговая дорожка вдоль Москвы-реки" width="951" height="736">
+          <img src={sitePath('/img/obj-6.webp')} decoding="async" alt="Беговая дорожка вдоль Москвы-реки" width="951" height="736">
           <figcaption>Воробьёвская набережная, Москва</figcaption>
         </figure>
       </div>
@@ -47,11 +48,11 @@ import OnlineRequest from '../OnlineRequest.astro';
   <section class="section">
     <div class="container">
       <div class="cta-band">
-        <img class="cta-band__bg" src="/img/cta-2.webp" loading="lazy" decoding="async" alt="" width="2000" height="857">
+        <img class="cta-band__bg" src={sitePath('/img/cta-2.webp')} loading="lazy" decoding="async" alt="" width="2000" height="857">
         <div class="cta-band__text"><h2>Расскажите об&nbsp;объекте&nbsp;— подберём покрытие и&nbsp;сделаем расчёт</h2></div>
         <div class="cta-band__act">
           <a class="phone" href="tel:+79680969191">+7 968 096-91-91</a><a class="mail" href="mailto:office@gorodskie-pokrytiya.ru">office@gorodskie-pokrytiya.ru</a>
-          <OnlineRequest><a class="btn btn--white" href="/#zayavka" data-modal="calc">Рассчитать объект</a></OnlineRequest>
+          <OnlineRequest><a class="btn btn--white" href={sitePath('/#zayavka')} data-modal="calc">Рассчитать объект</a></OnlineRequest>
         </div>
       </div>
     </div>

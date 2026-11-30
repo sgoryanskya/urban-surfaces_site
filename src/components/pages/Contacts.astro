@@ -1,11 +1,12 @@
 ---
+import { sitePath } from '../../lib/site-path';
 import OnlineRequest from '../OnlineRequest.astro';
 ---
 <main id="content" tabindex="-1" class="page" data-page="contacts">
   <section class="ahero ahero--k">
-    <img class="ahero__bg" src="/img/bg-contacts-1280.webp" srcset="/img/bg-contacts-768.webp 768w, /img/bg-contacts-1280.webp 1280w, /img/bg-contacts.webp 2000w" sizes="100vw" fetchpriority="high" decoding="async" alt="" aria-hidden="true" width="2000" height="1131">
+    <img class="ahero__bg" src={sitePath('/img/bg-contacts-1280.webp')} srcset={`${sitePath('/img/bg-contacts-768.webp')} 768w, ${sitePath('/img/bg-contacts-1280.webp')} 1280w, ${sitePath('/img/bg-contacts.webp')} 2000w`} sizes="100vw" fetchpriority="high" decoding="async" alt="" aria-hidden="true" width="2000" height="1131">
     <div class="container ahero__inner">
-      <nav class="crumbs crumbs--light" aria-label="Навигация по разделам"><a href="/">Главная</a><i aria-hidden="true">/</i><span aria-current="page" data-crumb>Контакты</span></nav>
+      <nav class="crumbs crumbs--light" aria-label="Навигация по разделам"><a href={sitePath('/')}>Главная</a><i aria-hidden="true">/</i><span aria-current="page" data-crumb>Контакты</span></nav>
       <div class="ahero__row">
         <div class="ahero__text" data-reveal><h1>Контакты</h1><p>Расскажите об&nbsp;объекте&nbsp;— уточним детали, подберём покрытие и&nbsp;подготовим расчёт.</p></div>
         <div class="ahero__act" data-reveal><OnlineRequest><button class="btn btn--primary" type="button" data-modal="calc">Рассчитать объект <i class="ti ti-arrow-right" aria-hidden="true"></i></button></OnlineRequest><a class="btn btn--glass" href="tel:+79680969191">Позвонить</a></div>
@@ -24,9 +25,9 @@ import OnlineRequest from '../OnlineRequest.astro';
         <OnlineRequest><button class="aud__link" type="button" data-modal="contacts">Заказать обратный звонок <i class="ti ti-arrow-right" aria-hidden="true"></i></button></OnlineRequest>
       </div>
             <div class="kphotos" data-lb-group>
-        <figure data-reveal><button type="button" class="ph" data-lb data-lb-i="0" data-lb-t="Игровая площадка «Салют», ЦПКиО им.&nbsp;Горького" aria-label="Открыть фото: Игровая площадка «Салют», ЦПКиО им.&nbsp;Горького"><img src="/img/obj-12.webp" loading="lazy" decoding="async" alt="Игровая площадка «Салют», ЦПКиО им.&nbsp;Горького" width="950" height="736"></button><figcaption>Игровая площадка «Салют», ЦПКиО им.&nbsp;Горького</figcaption></figure>
-        <figure data-reveal><button type="button" class="ph" data-lb data-lb-i="1" data-lb-t="Беговая дорожка, Воробьёвская набережная" aria-label="Открыть фото: Беговая дорожка, Воробьёвская набережная"><img src="/img/obj-6.webp" loading="lazy" decoding="async" alt="Беговая дорожка, Воробьёвская набережная" width="950" height="736"></button><figcaption>Беговая дорожка, Воробьёвская набережная</figcaption></figure>
-        <figure data-reveal><button type="button" class="ph" data-lb data-lb-i="2" data-lb-t="Парк «Покровское-Стрешнево»" aria-label="Открыть фото: Парк «Покровское-Стрешнево»"><img src="/img/obj-4.webp" loading="lazy" decoding="async" alt="Парк «Покровское-Стрешнево»" width="950" height="736"></button><figcaption>Парк «Покровское-Стрешнево»</figcaption></figure>
+        <figure data-reveal><button type="button" class="ph" data-lb data-lb-i="0" data-lb-t="Игровая площадка «Салют», ЦПКиО им.&nbsp;Горького" aria-label="Открыть фото: Игровая площадка «Салют», ЦПКиО им.&nbsp;Горького"><img src={sitePath('/img/obj-12.webp')} loading="lazy" decoding="async" alt="Игровая площадка «Салют», ЦПКиО им.&nbsp;Горького" width="950" height="736"></button><figcaption>Игровая площадка «Салют», ЦПКиО им.&nbsp;Горького</figcaption></figure>
+        <figure data-reveal><button type="button" class="ph" data-lb data-lb-i="1" data-lb-t="Беговая дорожка, Воробьёвская набережная" aria-label="Открыть фото: Беговая дорожка, Воробьёвская набережная"><img src={sitePath('/img/obj-6.webp')} loading="lazy" decoding="async" alt="Беговая дорожка, Воробьёвская набережная" width="950" height="736"></button><figcaption>Беговая дорожка, Воробьёвская набережная</figcaption></figure>
+        <figure data-reveal><button type="button" class="ph" data-lb data-lb-i="2" data-lb-t="Парк «Покровское-Стрешнево»" aria-label="Открыть фото: Парк «Покровское-Стрешнево»"><img src={sitePath('/img/obj-4.webp')} loading="lazy" decoding="async" alt="Парк «Покровское-Стрешнево»" width="950" height="736"></button><figcaption>Парк «Покровское-Стрешнево»</figcaption></figure>
       </div>
 
     </div>

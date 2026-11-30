@@ -1,38 +1,39 @@
 ---
+import { sitePath, siteRoute } from '../lib/site-path';
 import OnlineRequest from './OnlineRequest.astro';
-const path = Astro.url.pathname;
+const path = siteRoute(Astro.url.pathname);
 const isCoating = path === '/pokrytiya' || path.startsWith('/pokrytiya/');
 ---
 <header class="header" id="header">
   <div class="container">
-    <a class="logo" href="/" aria-label="Городские покрытия — на главную"><svg viewBox="0 -0.6 181 39.8" aria-hidden="true"><use href="#logo"/></svg></a>
+    <a class="logo" href={sitePath('/')} aria-label="Городские покрытия — на главную"><svg viewBox="0 -0.6 181 39.8" aria-hidden="true"><use href="#logo"/></svg></a>
     <nav class="nav" aria-label="Основное меню">
       <div class:list={['nav__drop', { 'is-current': isCoating }]}>
         <button type="button" aria-haspopup="true">Покрытия <i class="ti ti-chevron-down" aria-hidden="true"></i></button>
         <div class="drop">
           <div>
             <div class="drop__title">Резиновое покрытие</div>
-            <a href="/pokrytiya/duo/"><i data-sw="epdmBlue" style="--c:#2D5BE3"></i>АморВей® Дуо</a>
-            <a href="/pokrytiya/duoplus/"><i data-sw="epdmGrey" style="--c:#C7CBD3"></i>АморВей® Дуо Плюс</a>
-            <a href="/pokrytiya/trio/"><i data-sw="epdmRed" style="--c:#D2452C"></i>АморВей® Трио</a>
-            <a href="/pokrytiya/epdm/"><i data-sw="epdmGreen" style="--c:#3A9960"></i>АморВей® EPDM</a>
+            <a href={sitePath('/pokrytiya/duo/')}><i data-sw="epdmBlue" style="--c:#2D5BE3"></i>АморВей® Дуо</a>
+            <a href={sitePath('/pokrytiya/duoplus/')}><i data-sw="epdmGrey" style="--c:#C7CBD3"></i>АморВей® Дуо Плюс</a>
+            <a href={sitePath('/pokrytiya/trio/')}><i data-sw="epdmRed" style="--c:#D2452C"></i>АморВей® Трио</a>
+            <a href={sitePath('/pokrytiya/epdm/')}><i data-sw="epdmGreen" style="--c:#3A9960"></i>АморВей® EPDM</a>
             <div class="drop__title" style="margin-top:var(--s-4)">Terraway</div>
-            <a href="/pokrytiya/terra/"><i data-sw="terra" style="--c:#C8B68E"></i>АморВей® Terra</a>
+            <a href={sitePath('/pokrytiya/terra/')}><i data-sw="terra" style="--c:#C8B68E"></i>АморВей® Terra</a>
           </div>
           <div>
             <div class="drop__title">Монтаж</div>
-            <a href="/pokrytiya/#montazh">Резиновые покрытия и&nbsp;Терравей</a>
+            <a href={sitePath('/pokrytiya/#montazh')}>Резиновые покрытия и&nbsp;Терравей</a>
             <div class="drop__title" style="margin-top:var(--s-4)">Не&nbsp;знаете, что&nbsp;выбрать?</div>
-            <a href="/pokrytiya/" data-modal="pick">Подобрать покрытие</a><a href="/pokrytiya/">Все покрытия</a>
+            <a href={sitePath('/pokrytiya/')} data-modal="pick">Подобрать покрытие</a><a href={sitePath('/pokrytiya/')}>Все покрытия</a>
           </div>
         </div>
       </div>
-      <a href="/obekty/" aria-current={path === "/obekty" || path.startsWith("/obekty/") ? "page" : undefined}>Объекты</a>
-      <a href="/o-kompanii/" aria-current={path.replace(/\/$/, "") === "/o-kompanii" ? "page" : undefined}>О&nbsp;компании</a>
-      <a href="/kontakty/" aria-current={path.replace(/\/$/, "") === "/kontakty" ? "page" : undefined}>Контакты</a>
+      <a href={sitePath('/obekty/')} aria-current={path === "/obekty" || path.startsWith("/obekty/") ? "page" : undefined}>Объекты</a>
+      <a href={sitePath('/o-kompanii/')} aria-current={path.replace(/\/$/, "") === "/o-kompanii" ? "page" : undefined}>О&nbsp;компании</a>
+      <a href={sitePath('/kontakty/')} aria-current={path.replace(/\/$/, "") === "/kontakty" ? "page" : undefined}>Контакты</a>
     </nav>
     <a class="header__phone" href="tel:+79680969191"><b>+7 968 096-91-91</b></a>
-    <OnlineRequest><a class="btn btn--primary btn--sm" href="/#zayavka" data-modal="calc">Рассчитать объект</a></OnlineRequest>
+    <OnlineRequest><a class="btn btn--primary btn--sm" href={sitePath('/#zayavka')} data-modal="calc">Рассчитать объект</a></OnlineRequest>
     <a class="icon-btn" href="tel:+79680969191" aria-label="Позвонить"><i class="ti ti-phone" aria-hidden="true"></i></a>
     <button class="burger" type="button" aria-label="Открыть меню" aria-controls="mnav" aria-expanded="false" id="burger"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
   </div>

@@ -6,6 +6,7 @@ import MobileNav from '../components/MobileNav.astro';
 import SiteDialogs from '../components/SiteDialogs.astro';
 import SeoHead from '../components/SeoHead.astro';
 import { heroImage } from '../lib/hero-image';
+import { sitePath } from '../lib/site-path';
 import type { SiteContent } from '../lib/content';
 import '../styles/site.css';
 
@@ -32,18 +33,18 @@ const interactiveData = JSON.stringify({ coatings: content.coatings, objectTypes
     {page === 'home' && (
       <>
         <link rel="preload" as="image" imagesrcset={heroImage.srcset} imagesizes={heroImage.sizes} fetchpriority="high" />
-        <link rel="preload" href="/fonts/golos-text.woff" as="font" type="font/woff" crossorigin="anonymous" />
+        <link rel="preload" href={sitePath('/fonts/golos-text.woff')} as="font" type="font/woff" crossorigin="anonymous" />
       </>
     )}
-    <link rel="stylesheet" href="/css/site.css" />
-    <script is:inline>
+    <link rel="stylesheet" href={sitePath('/css/site.css')} />
+    <script is:inline define:vars={{ homePath: sitePath('/') }}>
       window.STATIC = new URLSearchParams(location.search).has('static') || matchMedia('(prefers-reduced-motion: reduce)').matches;
       document.documentElement.classList.add('js');
       if (window.STATIC) document.documentElement.classList.add('static');
-      if (location.pathname === '/' && location.hash.startsWith('#/')) {
+      if ((location.pathname === homePath || location.pathname === homePath + 'index.html') && location.hash.startsWith('#/')) {
         const old = location.hash.slice(2);
         const routes = /^(pokrytiya(?:\/(duo|duoplus|trio|epdm|terra|montazh))?|obekty(?:\/(kids|sport|public|parks))?|o-kompanii|kontakty|privacy)$/;
-        if (routes.test(old)) location.replace(old === 'pokrytiya/montazh' ? '/pokrytiya/#montazh' : '/' + old + '/');
+        if (routes.test(old)) location.replace(homePath + (old === 'pokrytiya/montazh' ? 'pokrytiya/#montazh' : old + '/'));
       }
     </script>
   </head>

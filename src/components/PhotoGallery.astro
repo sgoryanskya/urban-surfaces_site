@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../lib/site-path';
 import type { Project } from '../lib/content';
 
 interface Props { photos: Project['photos']; title: string; overview?: boolean }
@@ -7,7 +8,7 @@ const { photos, title, overview = false } = Astro.props;
 <div class={overview ? 'ttile__ph' : 'oitem__ph'} data-lb-group data-n={overview ? `${photos.length} фото` : undefined}>
   {photos.map(({ file, alt, width, height }, index) => (
     <button class="ph" type="button" data-lb data-lb-i={index} data-lb-t={title} aria-label={`Открыть фото ${index + 1}. ${title}`}>
-      <img src={`/img/${file}`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+      <img src={sitePath(`/img/${file}`)} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
     </button>
   ))}
 </div>

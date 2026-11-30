@@ -1,5 +1,6 @@
 import type { Coating } from '../lib/content';
 import { baseLayer, texture } from '../lib/material-display';
+import { sitePath } from '../lib/site-path';
 import { $, $$, arrowTabs, motion } from './dom';
 import { materials, paint, rng } from './materials';
 
@@ -51,7 +52,7 @@ function drawFallback(host: HTMLElement, coating: Coating, assembled: boolean, c
   const defs = svgNode('defs', {}, svg);
   for (const mat of new Set(layers.map((layer) => layer.mat))) {
     const pattern = svgNode('pattern', { id: `${host.id}-${mat}`, width: 105, height: 105, patternUnits: 'userSpaceOnUse' }, defs);
-    svgNode('image', { href: `/img/textures/${mat}.webp`, width: 105, height: 105, preserveAspectRatio: 'xMidYMid slice' }, pattern);
+    svgNode('image', { href: sitePath(`/img/textures/${mat}.webp`), width: 105, height: 105, preserveAspectRatio: 'xMidYMid slice' }, pattern);
   }
   const elevation = layers.reduce((height, layer) => height + layer.t + (assembled ? 0 : 44), 0);
   const top = Math.min(34, 262 - elevation - 28);
@@ -247,6 +248,6 @@ export function setupVisuals(coatings: Coating[]) {
   };
   window.GP = scene;
   const bundle = document.createElement('script');
-  bundle.src = '/js/scene.js';
+  bundle.src = sitePath('/js/scene.js');
   document.head.append(bundle);
 }

@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../../lib/site-path';
 import CoatingCard from '../CoatingCard.astro';
 import { baseLayer, texture, coatingPath, type Coating } from '../../lib/content';
 interface Props { coatings: Coating[] }
@@ -7,7 +8,7 @@ import OnlineRequest from '../OnlineRequest.astro';
 ---
 <main id="content" tabindex="-1" class="page" data-page="coats">
   <div class="container phead">
-    <nav class="crumbs" aria-label="Навигация по разделам"><a href="/">Главная</a><i aria-hidden="true">/</i><span aria-current="page" data-crumb>Покрытия</span></nav>
+    <nav class="crumbs" aria-label="Навигация по разделам"><a href={sitePath('/')}>Главная</a><i aria-hidden="true">/</i><span aria-current="page" data-crumb>Покрытия</span></nav>
     <div class="phead__grid">
       <h1>Покрытия АморВей®</h1>
       <p class="phead__lead">Резиновые и&nbsp;водопроницаемые покрытия для&nbsp;игровых и&nbsp;спортивных площадок, парков, скверов и&nbsp;набережных. Конструкцию, толщину и&nbsp;материалы подбираем под&nbsp;конкретный проект.</p>
@@ -74,11 +75,11 @@ import OnlineRequest from '../OnlineRequest.astro';
   <section class="section">
     <div class="container">
       <div class="cta-band">
-        <img class="cta-band__bg" src="/img/cta-2.webp" loading="lazy" decoding="async" alt="" width="2000" height="857">
+        <img class="cta-band__bg" src={sitePath('/img/cta-2.webp')} loading="lazy" decoding="async" alt="" width="2000" height="857">
         <div class="cta-band__text"><h2>Подберём покрытие под&nbsp;ваш объект и&nbsp;сделаем расчёт</h2></div>
         <div class="cta-band__act">
           <a class="phone" href="tel:+79680969191">+7 968 096-91-91</a><a class="mail" href="mailto:office@gorodskie-pokrytiya.ru">office@gorodskie-pokrytiya.ru</a>
-          <OnlineRequest><a class="btn btn--white" href="/#zayavka" data-modal="calc">Рассчитать объект</a></OnlineRequest>
+          <OnlineRequest><a class="btn btn--white" href={sitePath('/#zayavka')} data-modal="calc">Рассчитать объект</a></OnlineRequest>
         </div>
       </div>
     </div>

@@ -7,8 +7,15 @@ import { canonicalPath, isIndexablePath, siteOrigin } from './src/seo/pages.ts';
 
 if (existsSync('.env')) loadEnvFile('.env');
 
+const pagesPreview = process.env.GP_PAGES_PREVIEW === '1';
+if (pagesPreview) {
+  process.env.LEADS_ENABLED = '0';
+  process.env.SEO_PREVIEW = '1';
+}
+
 export default defineConfig({
-  site: siteOrigin,
+  site: pagesPreview ? 'https://sgoryanskya.github.io' : siteOrigin,
+  base: pagesPreview ? '/urban-surfaces_site/' : '/',
   output: 'static',
   publicDir: './assets',
   adapter: node({ mode: 'standalone' }),
