@@ -1204,7 +1204,7 @@ function buildCity(sc) {
   [[-48, -6, 12, 28, 6], [-48, 30, 12, 26, 9], [-48, -58, 14, 14, 12], [-10, -48, 26, 12, 7], [22, -48, 24, 12, 9], [56, -48, 22, 12, 5], [-46, 66, 12, 30, 5]]
     .forEach(q => root.add(house(q[0], q[1], q[2], q[3], q[4])));
 
-  // детская площадка: синее покрытие, вставки под игровым оборудованием
+  // игровая площадка: синее покрытие, вставки под игровым оборудованием
   const K = new THREE.Group(); root.add(K);
   K.add(at(rbox(19.4, .14, 16.4, .1, walk), 0, 0, 0));
   K.add(at(rbox(15.6, .22, 12.6, .08, curb), 0, 0, 0));
@@ -1286,7 +1286,7 @@ const HERO = { mode: null, api: {} };
 // Координаты точек (data-px) — в пикселях картинки
 function initHeroImg(img) {
   const host = document.getElementById('hero'), stage = img.parentNode;
-  // Картинка — квартал без краёв (IW×IH — её размер в CSS-пикселях). F0 — детская площадка, F1 — точка, к которой подлетаем
+  // Картинка — квартал без краёв (IW×IH — её размер в CSS-пикселях). F0 — игровая площадка, F1 — точка, к которой подлетаем
   const IW = 2400, IH = 1357, F0 = { x: 1430, y: 940 }, F1 = { x: 1600, y: 760 };
   const texts = [...host.querySelectorAll('.hero__inner > *')], spotsBox = host.querySelector('.hero__spots');
   const spots = [...host.querySelectorAll('.spot')].map(el => ({ el, card: el.querySelector('.spot__card'), at: el.dataset.px.split(',').map(Number), dir: (el.dataset.dir || '1,-1').split(',').map(Number), on: false }));
@@ -1435,7 +1435,8 @@ function heroSet(m) {
   document.dispatchEvent(new Event('hero:layout'));
   return true;
 }
-if (!heroSet('img')) { heroOff(); window.GP_HERO_OFF = true; }
+const astroPage = document.documentElement.hasAttribute('data-astro-site');
+if (!astroPage && heroPic && !heroSet('img')) { heroOff(); window.GP_HERO_OFF = true; }
 try {
   const probe = document.createElement('canvas');
   if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) throw new Error('WebGL недоступен');
@@ -1446,12 +1447,14 @@ try {
     const jobs = [];
     Object.values(GP.COATS).forEach(c => c.layers.concat([GP.BASE]).forEach(L => { jobs.push([L.mat, 1024, 1024], [L.mat, 1024, sideH(L.t * K)]); }));
     const idle = window.requestIdleCallback || (f => setTimeout(f, 120));
-    setTimeout(function warm() { const j = jobs.shift(); if (!j) return; getTex(...j); idle(warm); }, 4000);
+    if (!astroPage) setTimeout(function warm() { const j = jobs.shift(); if (!j) return; getTex(...j); idle(warm); }, 4000);
   }
   // макеты этапов строим заранее, когда до блока остаётся полтора-два экрана прокрутки
   const steps = document.getElementById('steps');
-  const ioNear = new IntersectionObserver(en => { if (en.some(e => e.isIntersecting)) { ioNear.disconnect(); initSteps(); } }, { rootMargin: '1500px 0px' });
-  ioNear.observe(steps);
+  if (steps) {
+    const ioNear = new IntersectionObserver(en => { if (en.some(e => e.isIntersecting)) { ioNear.disconnect(); initSteps(); } }, { rootMargin: '1500px 0px' });
+    ioNear.observe(steps);
+  }
 } catch (err) {
   console.warn('3D недоступно, показываем SVG:', err);
   document.querySelectorAll('.slab__gl, .slab__ov').forEach(n => n.remove());
