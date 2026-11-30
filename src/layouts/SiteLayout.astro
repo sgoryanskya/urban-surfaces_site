@@ -36,7 +36,7 @@ const interactiveData = JSON.stringify({ coatings: content.coatings, objectTypes
         <link rel="preload" href={sitePath('/fonts/golos-text.woff')} as="font" type="font/woff" crossorigin="anonymous" />
       </>
     )}
-    <link rel="stylesheet" href={sitePath('/css/site.css')} />
+    <link rel="stylesheet" href={sitePath(`/css/site.css?v=${import.meta.env.PUBLIC_SITE_CSS_VERSION}`)} />
     <script is:inline define:vars={{ homePath: sitePath('/') }}>
       window.STATIC = new URLSearchParams(location.search).has('static') || matchMedia('(prefers-reduced-motion: reduce)').matches;
       document.documentElement.classList.add('js');
