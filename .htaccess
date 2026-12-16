@@ -25,5 +25,5 @@ RewriteRule ^(.*[^/])$ https://gorpokrytia.ru/$1/ [R=301,L,NE]
 RewriteCond %{HTTP_HOST} !^gorpokrytia\.ru$ [NC]
 RewriteRule ^ https://gorpokrytia.ru%{REQUEST_URI} [R=301,L,NE]
 RewriteCond %{HTTPS} !=on
-RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteCond %{HTTP:PORT} !^443$
 RewriteRule ^ https://gorpokrytia.ru%{REQUEST_URI} [R=301,L,NE]
