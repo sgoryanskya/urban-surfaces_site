@@ -34,7 +34,7 @@ repo="$state/build.git"
 if [ ! -d "$repo/objects" ]; then
     git init --bare --quiet "$repo"
 fi
-git --git-dir="$repo" fetch --quiet --no-tags --depth=1 "$repository" "$build_ref"
+git -c pack.threads=1 --git-dir="$repo" fetch --quiet --no-tags --depth=1 "$repository" "$build_ref"
 revision=$(git --git-dir="$repo" show FETCH_HEAD:release.txt)
 case "$revision" in
     ''|*[!0-9a-f]*) fail 'Некорректный идентификатор исходников.' ;;
@@ -53,8 +53,8 @@ cleanup() {
     status=$?
     if [ -n "$probe" ] && [ -f "$probe" ]; then unlink "$probe"; fi
     if [ "$status" -ne 0 ] && [ -n "$backup" ] && [ -d "$backup/www" ]; then
-        if [ -d "$webroot" ]; then mv "$webroot" "$work/rejected"; fi
-        mv "$backup/www" "$webroot"
+        if [ -d "$webroot" ]; then mv -T "$webroot" "$work/rejected"; fi
+        mv -T "$backup/www" "$webroot"
         printf 'Предыдущая версия восстановлена.\n' >&2
     fi
     rm -rf -- "$work"
@@ -88,8 +88,8 @@ probe=
 
 if [ -d "$webroot/.well-known" ]; then cp -a "$webroot/.well-known" "$candidate/"; fi
 backup=$(mktemp -d "$state/backup.XXXXXX")
-mv "$webroot" "$backup/www"
-mv "$candidate" "$webroot"
+mv -T "$webroot" "$backup/www"
+mv -T "$candidate" "$webroot"
 [ "$(fetch "$origin/release.txt?v=$revision")" = "$revision" ] || fail 'Домен не отдаёт новый релиз.'
 homepage=$(fetch "$origin/?v=$revision")
 case "$homepage" in
