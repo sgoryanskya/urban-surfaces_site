@@ -1,4 +1,4 @@
-export const siteOrigin = 'https://gorodskie-pokrytiya.ru';
+export const siteOrigin = 'https://gorpokrytia.ru';
 export const siteName = 'Городские покрытия';
 
 type ShareCover = {

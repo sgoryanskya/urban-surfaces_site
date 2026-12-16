@@ -1,0 +1,55 @@
+name: Build production site
+
+on:
+  push:
+    branches: [codex/astro-release]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: production-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build:masterhost
+      - name: Publish verified public build
+        shell: bash
+        run: |
+          if [[ $(git ls-remote origin "$GITHUB_REF" | cut -f1) != "$GITHUB_SHA" ]]; then
+            echo 'A newer source commit is available.'
+            exit 0
+          fi
+
+          client="$PWD/output/masterhost/client"
+          printf '%s\n' "$GITHUB_SHA" > "$client/release.txt"
+          test -s "$client/.htaccess"
+          test -s "$client/sitemap-index.xml"
+
+          build_ref=refs/heads/codex/production-build
+          parent=()
+          if [[ -n $(git ls-remote origin "$build_ref") ]]; then
+            git fetch --no-tags --depth=1 origin "$build_ref"
+            parent=(-p FETCH_HEAD)
+          fi
+
+          git_dir=$(git rev-parse --absolute-git-dir)
+          export GIT_INDEX_FILE="$(mktemp -d)/index"
+          git read-tree --empty
+          git -C "$client" --git-dir="$git_dir" --work-tree="$client" add --force --all -- .
+          tree=$(git write-tree)
+          build_commit=$(git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit-tree "$tree" "${parent[@]}" -m "Build $GITHUB_SHA")
+          git push origin "$build_commit:$build_ref"

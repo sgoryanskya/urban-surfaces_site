@@ -16,6 +16,8 @@ npm run dev
 
 ## Релиз
 
+Публичный сайт `gorpokrytia.ru` собирается командой `npm run build:masterhost`. GitHub Actions запускает сборку после обновления `codex/astro-release`. [Публикация на Мастерхосте](docs/masterhost.md)
+
 Команда `npm run release` проверяет типы, собирает сайт в отдельном каталоге и формирует архив и контрольную сумму SHA-256 в `output/releases/`. [Развёртывание на сервере](docs/deploy.md)
 
 ### GitHub Pages

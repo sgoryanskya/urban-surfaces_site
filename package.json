@@ -8,6 +8,7 @@
     "check": "astro check",
     "build": "astro build",
     "build:pages": "node scripts/build-pages.mjs",
+    "build:masterhost": "node scripts/build-masterhost.mjs",
     "release": "node scripts/release.mjs",
     "start": "node --env-file-if-exists=.env ./dist/server/entry.mjs",
     "indexnow": "node --env-file-if-exists=.env scripts/indexnow.mjs",
