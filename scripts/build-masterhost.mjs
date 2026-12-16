@@ -49,7 +49,8 @@ await writeFile(new URL('.htaccess', client), [
   `RewriteCond %{HTTP_HOST} !^${escapePattern(new URL(siteOrigin).hostname)}$ [NC]`,
   canonicalRule,
   'RewriteCond %{HTTPS} !=on',
-  'RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]',
+  // Masterhost forwards the original request port to Apache in the Port header.
+  'RewriteCond %{HTTP:PORT} !^443$',
   canonicalRule,
   '',
 ].join('\n'));
