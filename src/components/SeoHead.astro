@@ -14,11 +14,14 @@ const pathname = canonicalPath(siteRoute(Astro.url.pathname));
 const seo = getSeoPage(pathname);
 const title = seo?.title ?? fallbackTitle;
 const description = seo?.description ?? fallbackDescription;
-const canonical = seo ? new URL(pathname, siteOrigin).href : undefined;
+const pageUrl = seo ? new URL(sitePath(pathname), Astro.site ?? siteOrigin).href : undefined;
 const image = seo ? new URL(sitePath(`/seo/${seo.cover.id}.jpg`), Astro.site ?? siteOrigin).href : undefined;
 const imageAlt = seo?.cover.lines.join(' ');
 const preview = import.meta.env.DEV || process.env.SEO_PREVIEW === '1';
 const publicIndex = !preview && !noindex && isIndexablePath(pathname);
+const robots = preview
+  ? 'noindex, nofollow, noarchive, noimageindex'
+  : publicIndex ? 'index, follow, max-image-preview:large' : 'noindex, follow';
 const graph = publicIndex && seo && image
   ? JSON.stringify(structuredData(pathname, seo, image)).replaceAll('<', '\\u003c')
   : undefined;
@@ -28,21 +31,21 @@ const googleVerification = publicIndex && pathname === '/' ? process.env.GOOGLE_
 <title>{title}</title>
 <meta name="description" content={description} />
 {seo?.keywords.length ? <meta name="keywords" content={seo.keywords.join(', ')} /> : null}
-<meta name="robots" content={publicIndex ? 'index, follow, max-image-preview:large' : 'noindex, follow'} />
-{canonical && <link rel="canonical" href={canonical} />}
+<meta name="robots" content={robots} />
+{!preview && pageUrl && <link rel="canonical" href={pageUrl} />}
 {yandexVerification && <meta name="yandex-verification" content={yandexVerification} />}
 {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
 <link rel="icon" href={sitePath('/favicon.ico')} sizes="16x16 32x32 48x48" />
 <link rel="icon" href={sitePath('/favicon-96.png')} sizes="96x96" type="image/png" />
 <link rel="apple-touch-icon" href={sitePath('/apple-touch-icon.png')} sizes="180x180" />
-{canonical && image && (
+{pageUrl && image && (
   <>
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={image} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content={String(shareImageWidth)} />

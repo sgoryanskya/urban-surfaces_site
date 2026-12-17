@@ -3,11 +3,14 @@ import { readdir, unlink, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
-const output = new URL('output/github-pages/', root);
+const testPreview = process.argv.includes('--test');
+const output = new URL(testPreview ? 'output/github-pages-test/' : 'output/github-pages/', root);
 const npm = process.env.npm_execpath;
 if (!npm) throw new Error('Запустите сборку командой npm run build:pages.');
 
-const build = spawnSync(process.execPath, [npm, 'run', 'build', '--', '--outDir', fileURLToPath(output)], {
+const args = [npm, 'run', 'build', '--', '--outDir', fileURLToPath(output)];
+if (testPreview) args.push('--base', '/urban-surfaces_site/test/');
+const build = spawnSync(process.execPath, args, {
   cwd: root,
   env: { ...process.env, GP_PAGES_PREVIEW: '1' },
   stdio: 'inherit',

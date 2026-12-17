@@ -22,6 +22,8 @@ npm run dev
 
 ### GitHub Pages
 
+На время приостановки публикации на Мастерхосте [копия сайта для проверки](https://sgoryanskya.github.io/urban-surfaces_site/test/) собирается командой `npm run build:pages -- --test`. Обновляйте только каталог `test/` ветки `main` содержимым `output/github-pages-test/client/`. В корне ветки размещён другой вариант главной страницы.
+
 Команда `npm run build:pages` собирает публичное превью для `/urban-surfaces_site/`. В корень ветки публикации `main` переносится содержимое `output/github-pages/client/`, включая `.nojekyll`. Страницы превью помечены `noindex`, а формы приостановлены. Микроадминка и обработчик заявок запускаются на Node.js.
 
 ## Приём заявок
