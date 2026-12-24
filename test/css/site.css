@@ -475,16 +475,16 @@ html.js:not(.static) .steps.is-in .step__art { transform: none; }
 .chips label:hover span { background: var(--ink-100); }
 .chips input:checked + span { background: var(--ink-950); border-color: var(--ink-950); color: #fff; }
 .chips input:focus-visible + span { outline: 2px solid var(--blue-500); outline-offset: 2px; }
-.check { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; font-size: var(--fs-xs); color: var(--ink-600); line-height: 1.5; cursor: pointer; }
-.check input { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; margin: 0; border: 1px solid var(--ink-300); border-radius: var(--r-xs); background: #fff center / 14px no-repeat; cursor: pointer; transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
-.check input:checked { background-color: var(--blue-500); border-color: var(--blue-500); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-.form-legal { display: grid; gap: var(--s-2); }
-.form-legal p, .form-legal .check__err { padding-inline-start: 32px; font-size: var(--fs-xs); line-height: 1.5; }
-.form-legal p { margin: 0; color: var(--ink-600); }
+.form-legal { display: grid; gap: 10px; }
+.form-legal legend { max-width: 100%; padding: 0; margin-bottom: 10px; font-size: var(--fs-sm); line-height: 1.45; }
+.form-legal p, .review-note { margin: 0; color: var(--ink-600); font-size: var(--fs-xs); line-height: 1.5; }
+.form-legal .chips__row label { flex: 1 1 110px; }
+.form-legal .chips__row span { width: 100%; min-height: 44px; justify-content: center; border-color: var(--ink-300); }
+.form-legal input:checked + span { background: var(--blue-600); border-color: var(--blue-600); }
+.form-legal.has-error .field__err { display: block; }
+.form button[type="submit"]:disabled { cursor: not-allowed; opacity: .55; }
 .form-legal a { color: var(--blue-600); text-decoration: underline; text-underline-offset: 3px; }
 .form-legal a:hover { color: var(--blue-700); }
-.check.has-error { color: var(--err); }
-.check.has-error input { border-color: var(--err); }
 .form .btn { margin-top: var(--s-2); }
 .coat-chip { display: inline-flex; align-items: center; gap: 10px; padding: 6px 6px 6px 6px; border-radius: var(--r-pill); background: var(--ink-50); font-size: var(--fs-sm); font-weight: 500; color: var(--ink-900); justify-self: start; }
 .coat-chip i { width: 26px; height: 26px; border-radius: 50%; background: center / cover; }
@@ -1009,7 +1009,7 @@ html { caret-color: var(--blue-500); accent-color: var(--blue-500); scrollbar-co
 .oitem__calc { margin-top: auto; }
 @media (max-width: 1023px) { .oitem__calc { margin-top: var(--s-2); } }
 
-/* Политика конфиденциальности */
+/* Политика обработки персональных данных */
 .legal a { color: var(--blue-600); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .legal a:hover { color: var(--blue-700); }
 .legal h2 { text-wrap: balance; }
@@ -1132,7 +1132,6 @@ a.obj:hover h3 { color: var(--blue-600); }
 .chips span { min-height: 42px; padding: 0 18px; background: var(--ink-50); box-shadow: inset 0 0 0 1px var(--ink-100); border: 0; color: var(--ink-800); transition: background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
 .chips label:hover span { background: #fff; box-shadow: inset 0 0 0 1px var(--ink-300); }
 .chips input:checked + span { background: var(--blue-50); color: var(--blue-700); box-shadow: inset 0 0 0 1.5px var(--blue-500); }
-.check input { border-radius: var(--r-sm); border-color: var(--ink-300); }
 .form .btn[type="submit"] { min-height: 58px; font-size: 1.0625rem; }
 .modal .form-card, .modal .field input { box-shadow: none; }
 /* левая колонка: контакты строками с тонкими разделителями */
@@ -2012,7 +2011,6 @@ html.vt-hero main.page:not([hidden]) .ahero__inner { view-transition-name: hero-
 
 /* ================= Clarify: надписи интерфейса ================= */
 /* ошибка согласия — словами под чекбоксом, не только красным цветом */
-.check.has-error + .check__err { display: block; margin-top: -4px; }
 
 /* ================= Adapt: размеры экранов и сенсорный ввод ================= */
 
