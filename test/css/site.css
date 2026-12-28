@@ -276,15 +276,14 @@ html:not(.static):not(.no-3d) .hero__stage { position: sticky; top: var(--pin-to
   filter: blur(40px); animation: proof-drift 22s ease-in-out infinite alternate; }
 @keyframes proof-drift { to { transform: translate3d(3%, -4%, 0) scale(1.06); } }
 html.static .proof-sec__bg { animation: none; }
-.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
-.fact { position: relative; display: flex; flex-direction: column; min-height: 248px; padding: var(--s-6); border-radius: var(--r-lg);
+.proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.fact { position: relative; display: flex; flex-direction: column; min-height: 232px; padding: var(--s-6); border-radius: var(--r-lg);
   background: linear-gradient(160deg, rgb(255 255 255 / .78), rgb(255 255 255 / .46)); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), inset 0 0 0 1px rgb(255 255 255 / .45), 0 24px 48px -24px rgb(11 19 48 / .22); }
 .fact__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); }
 .fact__num { font-size: clamp(4rem, 2.4rem + 4vw, 6.5rem); font-weight: 600; letter-spacing: -.06em; line-height: .86; font-variant-numeric: tabular-nums;
   color: var(--ink-900); }
-.fact__num sup { font-size: .5em; vertical-align: top; position: relative; top: .1em; margin-left: .04em; }
-.fact p { margin-top: auto; padding-top: var(--s-6); font-size: var(--fs-sm); color: var(--ink-600); line-height: 1.5; }
+.fact p { margin-top: 0; padding-top: var(--s-7); font-size: var(--fs-sm); color: var(--ink-600); line-height: 1.5; }
 .fact p b { display: block; margin-bottom: 4px; font-size: var(--fs-lead); font-weight: 600; letter-spacing: -.015em; color: var(--ink-950); }
 /* Объекты бегущей строкой, как блок партнёров: логотипы без подложек */
 
@@ -634,8 +633,7 @@ html.js:not(.static) .steps.is-in .step__art { transform: none; }
   .stage { grid-template-columns: 1fr; }
   .stage__cta { grid-template-columns: 1fr 1fr; }
   .stage__art { height: clamp(300px, 52vw, 440px); min-height: 0; }
-  .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fact { min-height: 210px; }
+  .fact { min-height: 210px; padding: var(--s-5); }
   :root { --hdr: 64px; }
   .nav, .header__phone, .header .btn { display: none; }
   .logo, .mnav__logo { --lw: 132px; }
@@ -732,11 +730,11 @@ html.js:not(.static) .steps.is-in .step__art { transform: none; }
   .stage__cta { grid-template-columns: 1fr; }
   .stage__cta .btn--ghost { display: none; }
   .stage__note { display: none; }
-    .proof { gap: 10px; }
-  .fact { min-height: 0; padding: var(--s-5) var(--s-4); }
-  .fact__top { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .proof { grid-template-columns: 1fr; gap: 10px; }
+  .fact { min-height: 0; padding: var(--s-5) var(--s-4); flex-direction: row; align-items: center; gap: var(--s-4); }
+  .fact__top { flex: 0 0 4rem; justify-content: center; }
   .fact__num { font-size: 3.25rem; }
-  .fact p { padding-top: var(--s-4); font-size: .8125rem; line-height: 1.4; }
+  .fact p { margin: 0; padding: 0; font-size: .8125rem; line-height: 1.4; }
   .fact p b { font-size: .9375rem; }
 
   body { font-size: 1rem; }
@@ -1029,7 +1027,7 @@ p { text-wrap: pretty; }
 
 /* ---------- Блок 2: белый фон — первый экран мягко растворяется в нём ---------- */
 .proof-sec { background: var(--paper); padding-top: clamp(40px, 1rem + 3vw, 72px); }
-.fact { background: var(--ink-50); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-radius: var(--r-lg); min-height: 232px; }
+.fact { background: var(--ink-50); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-radius: var(--r-lg); }
 
 /* Объекты, на которых работали: ровная сетка одинаковых ячеек, как стандартный блок клиентов */
 .clients { margin-top: clamp(56px, 2rem + 3vw, 96px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); row-gap: var(--s-5); align-items: start; }
@@ -1620,14 +1618,10 @@ html.static .ahero__bg { animation: none; transform: scale(1.03); }
 /* ---------- О компании: фото и бенто с цифрами ---------- */
 .about-intro { align-items: stretch; }
 .about-intro__ph { aspect-ratio: auto; min-height: 420px; }
-.bento { grid-column: 7 / span 6; display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "a b" "a c" "d d"; gap: 12px; }
+.bento { grid-column: 7 / span 6; display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "b c" "d d"; gap: 12px; }
 .bento__c { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-4); min-height: 160px; padding: var(--s-5) var(--s-6); border-radius: var(--r-lg); background: var(--ink-50); }
 .bento__c b { display: block; font-size: clamp(2.5rem, 1.8rem + 2vw, 3.5rem); font-weight: 600; letter-spacing: -.04em; line-height: .95; color: var(--ink-900); font-variant-numeric: tabular-nums; }
-.bento__c b sup { font-size: .5em; vertical-align: top; position: relative; top: .12em; }
 .bento__c span { display: block; max-width: 26ch; font-size: var(--fs-sm); line-height: 1.45; color: var(--ink-600); }
-.bento__c--a { grid-area: a; justify-content: flex-end; background: var(--blue-500); }
-.bento__c--a b { font-size: clamp(4rem, 2.8rem + 3.4vw, 6.25rem); color: #fff; }
-.bento__c--a span { color: rgb(255 255 255 / .86); }
 .bento__c--b { grid-area: b; }
 .bento__c--c { grid-area: c; }
 .bento__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); }
@@ -1639,7 +1633,15 @@ html.static .ahero__bg { animation: none; transform: scale(1.03); }
 .bento__steps { flex: 1 1 320px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .bento__steps li { padding: 10px 0 0; border-top: 3px solid var(--blue-300); font-size: var(--fs-xs); line-height: 1.3; color: var(--on-dark-2); }
 @media (max-width: 1023px) { .bento { grid-column: 1 / -1; } .about-intro__ph { min-height: 0; aspect-ratio: 16 / 10; } }
-@media (max-width: 640px) { .bento { grid-template-areas: "a a" "b c" "d d"; } .bento__c { padding: var(--s-5); min-height: 0; } .bento__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .bento__c { padding: var(--s-5) var(--s-4); min-height: 0; }
+  .bento__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) {
+  .bento { grid-template-columns: 1fr; grid-template-areas: "b" "c" "d"; }
+  .bento__c--c { display: grid; grid-template-columns: auto 1fr; align-items: center; }
+  .bento__c--c > span:last-child { grid-column: 1 / -1; }
+}
 
 /* ---------- Чем занимаемся: фото объектов ---------- */
 .kinds2 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); }
@@ -1788,13 +1790,9 @@ html.static .footer__run { animation: none; }
 @media (prefers-reduced-motion: reduce) { .preload__stack b:nth-of-type(n) { animation: none; opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .preload { transition: opacity .4s ease, visibility 0s linear .4s; } .preload.is-done { transform: none; opacity: 0; } }
 
-/* ---------- О компании, бенто: 500+ на фактуре EPDM, столбики лет, образцы покрытий, шаги ---------- */
+/* ---------- О компании, бенто: столбики лет, образцы покрытий, шаги ---------- */
 .bento__c { position: relative; isolation: isolate; overflow: hidden; }
-.bento__c .bento__tex, .bento__c .bento__bars, .bento__c .bento__sw { max-width: none; }
-.bento__c--a { background: var(--blue-700); }
-.bento__tex { position: absolute; inset: 0; z-index: -1; background-size: 360px; background-repeat: repeat; transform: scale(1.06); transition: transform 1.6s var(--ease); }
-.bento__tex::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(28 63 176 / .3) 0%, rgb(28 63 176 / .7) 48%, rgb(14 26 70 / .94) 100%); }
-.bento__c--a.is-in .bento__tex, html.static .bento__tex { transform: none; }
+.bento__c .bento__bars, .bento__c .bento__sw { max-width: none; }
 .bento__top { flex-wrap: wrap; align-items: flex-end; }
 .bento__c .bento__bars { display: flex; align-items: flex-end; gap: 4px; height: 56px; }
 .bento__bars i { width: 7px; height: var(--h); border-radius: 3px; background: var(--blue-300); background: color-mix(in srgb, var(--blue-500) calc(var(--i) * 11%), var(--blue-100)); transform-origin: bottom; transition: transform .9s var(--ease) calc(.25s + var(--i) * 55ms); }
@@ -1815,7 +1813,7 @@ html.static .footer__run { animation: none; }
 html.js:not(.static) .bento__c:not(.is-in) .bento__bars i { transform: scaleY(0); }
 html.js:not(.static) .bento__c:not(.is-in) .bento__sw i { opacity: 0; transform: translate3d(0, 10px, 0) scale(.9); }
 html.js:not(.static) .bento__c:not(.is-in) .bento__steps li { opacity: 0; transform: translate3d(-12px, 0, 0); }
-@media (prefers-reduced-motion: reduce) { .bento__tex, .bento__bars i, .bento__sw i, .bento__steps li { transition: none !important; transform: none !important; opacity: 1 !important; } }
+@media (prefers-reduced-motion: reduce) { .bento__bars i, .bento__sw i, .bento__steps li { transition: none !important; transform: none !important; opacity: 1 !important; } }
 @media (max-width: 640px) {
   .bento__c .bento__bars { gap: 3px; height: 40px; }
   .bento__bars i { width: 5px; }
